@@ -10,6 +10,7 @@
 # The demo password is asked at run time and never stored or printed.
 # One line per check: ID | security decision | Pass/Fail/Info | evidence.
 # Full answers are saved in my_evidence/ next to where you run the script.
+# Full
 set -u
 
 API="${API:-https://qatys-api.onrender.com}"

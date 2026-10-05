@@ -95,3 +95,4 @@ Ref: registration.student_id > student.student_id
 Ref: registration.event_id > event.event_id
 Ref: notification.student_id > student.student_id
 Ref: notification.event_id > event.event_id
+
