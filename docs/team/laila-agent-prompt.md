@@ -54,7 +54,7 @@ proving that the live data obeys the rules in `docs/requirements.md`.
 1. `docs/requirements.md`: the rules FR-01…03, NFR-01…02 and BR-01.
 2. `docs/schema.sql`: the tables, their constraints and sample data. She owns this file
    together with the ER diagram (`docs/ER_diagram_Laila.txt`).
-3. `server/app/checks/data_checks.sql`: **her** 9 checks, C01–C09.
+3. `src/server/app/checks/data_checks.sql`: **her** 9 checks, C01–C09.
 4. `docs/team/laila.md`: how the checks page works and the file format.
 5. `docs/tools/data-checks-spec.md`, sections 1, 4 and 11: why the tool exists.
 
@@ -74,7 +74,7 @@ proving that the live data obeys the rules in `docs/requirements.md`.
   hashes.
 - **How the team knows the checks are not just "wrong queries returning 0 rows":** the
   automated tests insert a deliberate violation for each check and expect exactly that check
-  to fail (`server/tests/test_data_checks.py`). She does not need to write those tests, but
+  to fail (`src/server/tests/test_data_checks.py`). She does not need to write those tests, but
   she should know they exist. It is a strong answer at the defence.
 
 Quiz her: let her explain each of C01–C09 in one sentence. Which requirement does it protect,
@@ -115,9 +115,9 @@ correct system.
 - Make the edit she chose, and explain it.
 - **Change only the sample data** (`INSERT` rows). Do not touch `CREATE TABLE`, constraints
   or indexes. A test requires the table structure to stay identical to
-  `server/app/schema.sql`.
+  `src/server/app/schema.sql`.
 - Check the fix by re-reading the C07 query against the new data. Better still, run
-  `docs/schema.sql` and the C07 query in a **local** PostgreSQL (see `server/README.md`).
+  `docs/schema.sql` and the C07 query in a **local** PostgreSQL (see `src/server/README.md`).
   **Never run anything against the live Neon database.**
 - Commit with a clear message, e.g. `schema.sql sample data: fix waiting list with free places (found by C07)`.
 
@@ -136,9 +136,9 @@ correct system.
     stops the server from starting, so check carefully before pushing.
 - It should Pass on clean data. If it fails on the live data, that is a **finding**. Tell
   Nurassyl and do not "fix" the query to hide it.
-- Test before pushing, if she can run the server locally: see `server/README.md`, section
+- Test before pushing, if she can run the server locally: see `src/server/README.md`, section
   "Data checks" (`DATA_CHECKS_RELOAD=true`). The quick format check needs no database:
-  `cd server && pytest tests/test_data_checks.py -k parser`.
+  `cd src/server && pytest tests/test_data_checks.py -k parser`.
 - Commit, push, wait 3–5 minutes for Render to redeploy, run the page again and see 10 checks.
 
 ### 4. Weekly report
@@ -170,8 +170,8 @@ Then play the instructor and ask her:
 
 ## Do not
 
-- Do not edit Python, HTML or test files (`server/app/**/*.py`, `server/app/static/`,
-  `server/tests/`). That is Nurassyl's area. If something there looks wrong, she tells him.
+- Do not edit Python, HTML or test files (`src/server/app/**/*.py`, `src/server/app/static/`,
+  `src/server/tests/`). That is Nurassyl's area. If something there looks wrong, she tells him.
 - Do not run SQL that writes to the live database, and do not share passwords or connection
   strings.
 - Do not do other members' artifacts.

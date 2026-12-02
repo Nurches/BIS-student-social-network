@@ -48,7 +48,7 @@ AI agent: iPhone demo, APNs, Keychain, `/data-checks`, checked against the live 
 The phone never talks to the database or to FCM's server API directly. Secrets (database
 password, JWT secret, Firebase service account key) exist only as Render environment
 variables; the APNs key only in the Firebase console. The token on the phone is kept in the
-**iOS Keychain** through `flutter_secure_storage` (`qatys/lib/features/auth/data/session_storage.dart`).
+**iOS Keychain** through `flutter_secure_storage` (`src/qatys/lib/features/auth/data/session_storage.dart`).
 Personal data (email, password) travels only on path 1, at login.
 
 ## Failures and what the user sees

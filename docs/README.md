@@ -43,8 +43,8 @@ places are left.
 
 ```
 /docs      requirements, ER diagram, database schema, API specification, test cases
-/server    FastAPI application (server/README.md)
-/qatys     Flutter application (qatys/README.md)
+/src/server    FastAPI application (src/server/README.md)
+/src/qatys     Flutter application (src/qatys/README.md)
 ```
 
 | File | Content |
@@ -64,7 +64,7 @@ places are left.
 | `docs/network-map.md` | phone → API → database, the push path, failures |
 | `docs/tools/` | specifications of team tools (data checks page) |
 | `docs/team/` | per-member pages with each member's Week 11 work and "Explain it yourself": [`laila.md`](team/laila.md), [`madina.md`](team/madina.md), [`akbota.md`](team/akbota.md), [`gulnazym.md`](team/gulnazym.md) |
-| `server/app/checks/data_checks.sql` | data integrity checks run by the `/data-checks` page (owner: Data & Database) |
+| `src/server/app/checks/data_checks.sql` | data integrity checks run by the `/data-checks` page (owner: Data & Database) |
 
 ## Install the app (iPhone)
 
@@ -76,7 +76,7 @@ account and allow notifications. Step by step, and how the owner builds and uplo
 ## How to run the server
 
 ```bash
-cd server
+cd src/server
 docker compose up -d db                       # PostgreSQL 16 on localhost:5432
 python3.12 -m venv .venv && source .venv/bin/activate
 pip install -r requirements-dev.txt
@@ -86,16 +86,16 @@ uvicorn app.main:app --reload
 
 Interactive API documentation: http://localhost:8000/docs · admin page: http://localhost:8000/admin ·
 data checks: http://localhost:8000/data-checks.
-Details, tests and deployment: `server/README.md`, `docs/deployment.md`.
+Details, tests and deployment: `src/server/README.md`, `docs/deployment.md`.
 
 ## Requirements and where they are enforced
 
 | ID | Requirement | Enforced in |
 |---|---|---|
-| FR-01 | Notify subscribers when an event is published | `server/app/services/events.py` (`create_publish_notifications`), `services/push.py`; app: `qatys/lib/features/push/` |
+| FR-01 | Notify subscribers when an event is published | `src/server/app/services/events.py` (`create_publish_notifications`), `services/push.py`; app: `src/qatys/lib/features/push/` |
 | FR-02 | Reject an announcement with a past deadline | `services/events.py` (`publish`); app renders a passed deadline as closed |
 | FR-03 | Reject registration over the limit, offer the waiting list | `services/events.py` (`register`, `SELECT ... FOR UPDATE`) |
-| NFR-01 | 95% of feed loads under 2 s at 1000 concurrent users | one-query feed + keyset cursor + `idx_event_feed`; app: cache-first feed; `server/loadtest/` |
+| NFR-01 | 95% of feed loads under 2 s at 1000 concurrent users | one-query feed + keyset cursor + `idx_event_feed`; app: cache-first feed; `src/server/loadtest/` |
 | NFR-02 | bcrypt cost 12, lockout after 5 failed logins | `services/auth.py` |
 | BR-01 | University email only; confirmed admins publish | `services/auth.py`, `services/events.py` (`publish`) |
 

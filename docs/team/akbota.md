@@ -53,7 +53,7 @@ bash docs/team/akbota/run_checks.sh
 ```
 
 1. It wakes the server (up to a minute).
-2. It asks for the **demo password** (see `server/README.md`); it is not shown or saved.
+2. It asks for the **demo password** (see `src/server/README.md`); it is not shown or saved.
 3. At the end it asks whether to run **S-09 lockout**. Answer `y` only when you want to show
    it: it locks **`zhanel@kbtu.kz`** for 15 minutes (never your own account). The demo phones
    are not affected.
@@ -116,7 +116,7 @@ can explain each finding.
   * the server ignores soft-deleted rows: not in the feed, 404 for the event page,
     registration and publishing, a deleted student cannot log in (401) or use an old token,
     and gets no notifications. No delete endpoint was added (`TODO(confirm)`).
-* **Proof:** `server/tests/test_soft_delete_and_faculty.py` — deleting an event with
+* **Proof:** `src/server/tests/test_soft_delete_and_faculty.py` — deleting an event with
   registrations fails on `registration_event_id_fkey`; a soft-deleted event disappears from
   the feed and its page answers 404 while its registrations stay; migration 003 on a v2
   database gives exactly the fresh v3 structure.

@@ -50,7 +50,7 @@ impossible by a database constraint.
 | FR-01 | Notify subscribers on publication | ✅ Real push delivered to an iPhone from the deployed server | `test_publish.py`; app `push_test.dart` (TC-01) |
 | FR-02 | Reject a past deadline | ✅ 422 `deadline_in_the_past`; app shows "Registration closed" | `test_publish.py`; `event_detail_screen_test.dart` |
 | FR-03 | Limit + waiting list | ✅ Row lock, waiting list, promotion on cancel | `test_registrations.py`, `test_race.py` |
-| NFR-01 | 95% of feed loads under 2 s | 🟡 Code meets it (laptop: 1000 users, p95 30 ms). Free hosting does not at 1000 users (table below). The app shows the saved feed instantly in any case | `server/loadtest/`; `feed_screen_test.dart` |
+| NFR-01 | 95% of feed loads under 2 s | 🟡 Code meets it (laptop: 1000 users, p95 30 ms). Free hosting does not at 1000 users (table below). The app shows the saved feed instantly in any case | `src/server/loadtest/`; `feed_screen_test.dart` |
 | NFR-02 | bcrypt 12, lockout | ✅ 6th attempt refused for 15 min (TC-06) | `test_auth.py`; app login tests |
 | BR-01 | University email, confirmed admins only | ✅ 422 for other domains, 403 `not_a_confirmed_admin` | `test_auth.py`, `test_publish.py` |
 
@@ -75,7 +75,7 @@ more than enough.
 
 | TC | Automated test | Manual check still needed |
 |---|---|---|
-| TC-01 push opens the event | `qatys/test/features/push/push_test.dart` | yes: real phone, silent mode |
+| TC-01 push opens the event | `src/qatys/test/features/push/push_test.dart` | yes: real phone, silent mode |
 | TC-02 register while places are free | `test_registrations.py`, `event_detail_screen_test.dart` | on an iPhone (TestFlight) |
 | TC-03 full → waiting list | same files | on an iPhone (TestFlight) |
 | TC-06 lockout | `test_auth.py::test_tc06_lockout_after_5_failed_attempts` | on an iPhone (TestFlight), account `zhanel@` |
@@ -86,7 +86,7 @@ more than enough.
 
 ## 4. What was built
 
-### Server (`server/`, new)
+### Server (`src/server/`, new)
 
 - FastAPI + psycopg 3, business rules in plain SQL that matches `docs/api.md`.
 - Endpoints:
@@ -111,7 +111,7 @@ more than enough.
   - `docker-compose.yml` and `render.yaml`;
   - a locust load test.
 
-### App (`qatys/`)
+### App (`src/qatys/`)
 
 - **Feed.** The saved page shows instantly and refreshes in the background. Pull to refresh also has a button. There is an empty state and "Load more".
 - **Event detail.**
@@ -138,11 +138,11 @@ more than enough.
 - New:
   - [`deployment.md`](deployment.md): from zero to the deployed system, written for a member who did not write the code;
   - [`network-map.md`](network-map.md): draft for Akbota;
-  - [`server/README.md`](../server/README.md).
+  - [`src/server/README.md`](../src/server/README.md).
 - Updated:
   - `api.md`;
   - `README.md`;
-  - `qatys/README.md`;
+  - `src/qatys/README.md`;
   - roadmap §8 (limitations).
 
 ---
@@ -244,7 +244,7 @@ finds communities, follows them and gets their events and pushes.
   size (`flutter_launcher_icons`, alpha removed for iOS); Android status-bar icon for pushes.
   Test: no icon file equals the Flutter template.
 - **W11-2 TestFlight:** a release build without `API_BASE_URL` shows a red "DEMO DATA" strip
-  on every screen (4 tests); `qatys/tool/build_ios_release.sh` (URL check, Firebase plist ↔
+  on every screen (4 tests); `src/qatys/tool/build_ios_release.sh` (URL check, Firebase plist ↔
   bundle id check, analyze + tests, build number, `aps-environment = production` check);
   `ITSAppUsesNonExemptEncryption = false`; iOS bundle id → `com.qatys.app`; `docs/testflight.md`.
 - **W11-3 Swagger errors (D-01):** every endpoint documents exactly the errors it can return,
@@ -266,7 +266,7 @@ finds communities, follows them and gets their events and pushes.
 
 ### T1 — Data checks page — implemented 3 November 2026 (Week 10)
 
-- `/data-checks` page and `GET /api/v1/admin/data-checks`. They run the 9 checks of `server/app/checks/data_checks.sql` (owner: Laila) and show Pass/Fail/Error and the failing rows, with **Copy as Markdown** for her weekly report. A new check needs only an edit of the SQL file.
+- `/data-checks` page and `GET /api/v1/admin/data-checks`. They run the 9 checks of `src/server/app/checks/data_checks.sql` (owner: Laila) and show Pass/Fail/Error and the failing rows, with **Copy as Markdown** for her weekly report. A new check needs only an edit of the SQL file.
 - Read only: one `READ ONLY` transaction, 3 s statement timeout, rolled back. The parser accepts only one `SELECT`/`WITH` per check. Access is limited to the `DATA_CHECK_EMAILS` allow list, with one run per 10 s per student. A sensitive check (C08, password hashes) returns only a row count.
 - 36 tests on PostgreSQL 16. **Injected-violation tests:** for C01, C05–C09, each test breaks the seeded data and expects exactly that check to fail and all the others to pass. For C02–C04, the schema itself refuses the violation, and with the constraint dropped the check catches it. So "0 rows" is proven to mean "no defect", not "the query is wrong". Mutation check: weakening C07's condition makes its test fail.
 - Finding for Laila (not fixed on purpose): on the sample data of `docs/schema.sql`, **C07 fails**. *IT Career Day* has 1 confirmed of 200 places and 1 student on the waiting list.

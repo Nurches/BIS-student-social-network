@@ -42,7 +42,7 @@ json_field() { # json_field <json> <field>  (no python needed)
 echo "Qatys security checks against $API"
 echo "Waking the server (up to 1 minute)..."
 curl -s -m 70 "$API/api/v1/health" > /dev/null
-read -r -s -p "Demo password (seeded accounts, see server/README.md): " PASSWORD; echo
+read -r -s -p "Demo password (seeded accounts, see src/server/README.md): " PASSWORD; echo
 
 # ---------- S-01 HTTPS only (decision 7) ----------
 if [[ "$API" == https://* ]]; then

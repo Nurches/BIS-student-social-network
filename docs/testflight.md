@@ -11,7 +11,7 @@ the upload.
 | App Store Connect app | **Qatys**, bundle id **`com.qatys.app`** (the iOS app; Android stays `kz.kbtu.qatys`) |
 | Apple team | `WCY9BRVPYB` |
 | Internal testing group | **UniHub demo** |
-| Build script | `qatys/tool/build_ios_release.sh` |
+| Build script | `src/qatys/tool/build_ios_release.sh` |
 | Server | `https://qatys-api.onrender.com/api/v1` |
 
 ---
@@ -24,7 +24,7 @@ arrive.
 
 1. Firebase console → project **qatys** → ⚙ **Project settings** → **Add app** → **iOS** →
    bundle id `com.qatys.app`, nickname `Qatys iOS`. Skip the SDK steps.
-2. Download **`GoogleService-Info.plist`** and replace `qatys/ios/Runner/GoogleService-Info.plist`.
+2. Download **`GoogleService-Info.plist`** and replace `src/qatys/ios/Runner/GoogleService-Info.plist`.
 3. Project settings → **Cloud Messaging** → **Apple app configuration** → app `com.qatys.app`
    → **APNs Authentication Key → Upload**: the same `.p8` key (Key ID `B34K2VPKF8`, Team ID
    `WCY9BRVPYB`). The key works for every app of the team.
@@ -41,7 +41,7 @@ signing** on, capability **Push Notifications** present.
 ## 2. Build the .ipa
 
 ```bash
-cd qatys
+cd src/qatys
 API_BASE_URL=https://qatys-api.onrender.com/api/v1 tool/build_ios_release.sh
 ```
 
@@ -65,7 +65,7 @@ strip on every screen, so you would notice, but you would have to upload again.
 ## 3. Upload
 
 **Transporter** (Mac App Store, free): sign in with the Apple ID → drag
-`qatys/build/ios/ipa/qatys.ipa` → **Deliver**.
+`src/qatys/build/ios/ipa/qatys.ipa` → **Deliver**.
 
 Or **Xcode → Window → Organizer → Archives** → the newest `Runner` archive (the script made
 it in `build/ios/archive/Runner.xcarchive`) → **Distribute App → App Store Connect → Upload**.

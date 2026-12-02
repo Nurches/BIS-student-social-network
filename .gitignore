@@ -7,3 +7,18 @@
 # Local AI-agent tooling (Neon skills), not part of the project
 .claude/
 skills-lock.json
+
+# Secrets and per-developer config: never in git (End-term: "no passwords or API keys").
+.env
+**/.env
+*.jks
+*.keystore
+*.p8
+**/android/key.properties
+# Firebase app configs: each developer downloads them from the Firebase console
+# (docs/deployment.md, section 3).
+**/ios/Runner/GoogleService-Info.plist
+**/android/app/google-services.json
+# Python
+__pycache__/
+.venv/

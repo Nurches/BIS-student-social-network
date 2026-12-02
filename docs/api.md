@@ -56,8 +56,8 @@ range) are `422 { "error": "validation_failed", "detail": [...] }`.
 | 500 | `internal_error` | Never with a stack trace |
 
 **Swagger (`/docs`) shows the same.** Every endpoint lists the errors it can really return,
-with one example body each. The list lives in `server/app/errors.py` (`ERRORS`), and
-`server/tests/test_openapi_errors.py` follows each route through the code to every
+with one example body each. The list lives in `src/server/app/errors.py` (`ERRORS`), and
+`src/server/tests/test_openapi_errors.py` follows each route through the code to every
 `ApiError` it can reach and fails if Swagger lists one code more or one code less (D-01,
 Week 11). The validation error appears in our format, not FastAPI's default
 `{"detail": [...]}`:
@@ -326,7 +326,7 @@ any modified client.
 **Why `clock_timestamp()` and not `NOW()`.** `NOW()` is the time the transaction *started*.
 A student who waited for the lock started earlier than the one who got it first, so with
 `NOW()` both would read the same waiting-list position. `clock_timestamp()` is the moment of
-the write, which happens under the lock. Found by the race test (`server/tests/test_race.py`).
+the write, which happens under the lock. Found by the race test (`src/server/tests/test_race.py`).
 
 **Why UPDATE on re-registration.** Cancelling keeps the row with `status = 'cancelled'`, so a
 second `INSERT` would hit `uq_registration`. The constraint stays: it is what guarantees one
@@ -567,7 +567,7 @@ Used by the team, not by the app. Full specification: `docs/tools/data-checks-sp
 
 ### GET /admin/data-checks
 
-Runs every check of `server/app/checks/data_checks.sql` (owned by the Data & Database member)
+Runs every check of `src/server/app/checks/data_checks.sql` (owned by the Data & Database member)
 against the database and returns the result. Page: `/data-checks`.
 
 * **Access:** the JWT from `POST /auth/login`, and the student's email must be in the

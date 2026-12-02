@@ -1,0 +1,8 @@
+# App strings in three languages. The English file is the template: add a key
+# there first, then the same key to app_ru.arb and app_kk.arb.
+# Regenerate with `flutter gen-l10n` (flutter pub get does it too).
+arb-dir: lib/l10n
+template-arb-file: app_en.arb
+output-localization-file: app_localizations.dart
+output-class: AppLocalizations
+nullable-getter: false

@@ -7,7 +7,7 @@ Step-by-step guide for an AI assistant: [`laila-agent-prompt.md`](laila-agent-pr
 
 * **Page:** https://qatys-api.onrender.com/data-checks. Locally: http://localhost:8000/data-checks.
   Log in with `laila@kbtu.kz` and press **Run checks**.
-* **The checks:** [`server/app/checks/data_checks.sql`](../../server/app/checks/data_checks.sql).
+* **The checks:** [`src/server/app/checks/data_checks.sql`](../../src/server/app/checks/data_checks.sql).
   The page only runs this file. Changing a check never needs Python or HTML.
 * **Spec:** [`docs/tools/data-checks-spec.md`](../tools/data-checks-spec.md).
 
@@ -35,7 +35,7 @@ than 3 s, or its block is broken. The page then shows the message.
      anything with password hashes.
    * Then exactly **one** `SELECT` (or `WITH … SELECT`) ending with `;`. Anything else shows
      as **Error: not a SELECT** and does not run. The run is read only in any case.
-2. Try it locally (`server/README.md`, "Data checks").
+2. Try it locally (`src/server/README.md`, "Data checks").
 3. Commit the file as your own commit, push, and Render redeploys in a few minutes.
 
 ### Weekly use
@@ -84,7 +84,7 @@ explains it. What she does herself is marked **Laila does**.
   `event.status`). A `CHECK` constraint sees only one row of one table, so PostgreSQL cannot
   enforce it. The server enforces it (404 for a non-published event), and C10 proves it in the
   data.
-* **How the test proves it.** `server/tests/test_data_checks.py` seeds the demo data, inserts
+* **How the test proves it.** `src/server/tests/test_data_checks.py` seeds the demo data, inserts
   one confirmed registration for the draft *Debate tournament* and expects **exactly C10** to
   fail with that row, and all other checks to pass. When the query was weakened on purpose
   (`= 'cancelled'` instead of `<> 'published'`), the test failed, so the test really depends
@@ -151,7 +151,7 @@ rules and the fix, ran the checks on the live page and can explain every line.
   migration keeps every old value: a text that is not in the list becomes its own code.
 * **Sample data** of `docs/schema.sql`: the students now point to faculty 4 (`IT`) and the
   Student Union staff to 5 (`Student Union`) instead of the text `Admin`.
-* **Proof:** `server/tests/test_soft_delete_and_faculty.py` — a known code is stored as a
+* **Proof:** `src/server/tests/test_soft_delete_and_faculty.py` — a known code is stored as a
   reference, an unknown one is refused, the migration on a v2 database keeps `SITE` and
   ` Physics ` and gives exactly the fresh v3 structure. All 10 data checks still pass on the
   seed data.

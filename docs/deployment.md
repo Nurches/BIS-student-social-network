@@ -58,7 +58,7 @@ Mac / Linux / Git Bash:
 
 ```bash
 git clone https://github.com/Nurches/BIS-student-social-network.git
-cd BIS-student-social-network/server
+cd BIS-student-social-network/src/server
 python3.12 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 export DATABASE_URL='postgresql://...neon.tech/neondb?sslmode=require'
@@ -70,7 +70,7 @@ Windows PowerShell (the same steps):
 
 ```powershell
 git clone https://github.com/Nurches/BIS-student-social-network.git
-cd BIS-student-social-network\server
+cd BIS-student-social-network\src\server
 py -3.12 -m venv .venv; .venv\Scripts\Activate.ps1
 pip install -r requirements.txt
 $env:DATABASE_URL = 'postgresql://...neon.tech/neondb?sslmode=require'
@@ -88,7 +88,7 @@ live database deletes everybody's test data and phone tokens: follow
 
 ### Run the API on your laptop (optional, 2 minutes)
 
-With the same terminal (variables still set; for a fully local setup see `server/README.md`):
+With the same terminal (variables still set; for a fully local setup see `src/server/README.md`):
 
 ```bash
 uvicorn app.main:app --port 8000
@@ -105,12 +105,12 @@ Done once by the project owner; the others only need the result.
 
 1. Firebase console → **Add project** `qatys` (Analytics off).
 2. **Add app → iOS**, bundle id **`com.qatys.app`** (must match exactly). Download
-   `GoogleService-Info.plist` → `qatys/ios/Runner/GoogleService-Info.plist`. Then **Project
+   `GoogleService-Info.plist` → `src/qatys/ios/Runner/GoogleService-Info.plist`. Then **Project
    settings → Cloud Messaging → Apple app configuration → APNs Authentication Key → Upload**
    the team's `.p8` key (Key ID and Team ID from the Apple Developer account). Details:
    [`testflight.md`](testflight.md), section 0.
 3. Android (configured, not demoed): **Add app → Android**, package name `kz.kbtu.qatys`;
-   `google-services.json` → `qatys/android/app/google-services.json`.
+   `google-services.json` → `src/qatys/android/app/google-services.json`.
 4. **Project settings → Service accounts → Generate new private key**. A JSON file downloads.
    It is a secret: never commit it, never send it in a chat. Turn it into one line:
 
@@ -149,12 +149,12 @@ Open `/api/v1/health` one minute before any demo (roadmap §7, step 1).
 ## 4. iPhone app (TestFlight)
 
 Built by the owner on a Mac and installed on the demo phones through TestFlight:
-**[`testflight.md`](testflight.md)** (build script `qatys/tool/build_ios_release.sh`, upload,
+**[`testflight.md`](testflight.md)** (build script `src/qatys/tool/build_ios_release.sh`, upload,
 testers, per-phone steps).
 
 Android is configured (`kz.kbtu.qatys`) but not a deliverable. If ever needed:
 `flutter build apk --release --dart-define=API_BASE_URL=https://qatys-api.onrender.com/api/v1`
-(signing key in `qatys/android/key.properties`, never in git). Android pushes are untested.
+(signing key in `src/qatys/android/key.properties`, never in git). Android pushes are untested.
 
 ## 5. Check the whole process
 
@@ -184,7 +184,7 @@ JOIN student s USING (student_id) ORDER BY n.notification_id DESC LIMIT 10;
 | `/health` answers 503 | wrong `DATABASE_URL`, or Neon project suspended | check the string, open the Neon console once |
 | Render build fails on `JWT_SECRET` | variable missing | Render → Environment → generate a value (≥ 32 chars) |
 | App says "No connection to the server" | API asleep, or the phone is on a Wi-Fi login page | open `/api/v1/health` in the phone's browser |
-| Red **DEMO DATA** strip in the app | built without `API_BASE_URL` | build with `qatys/tool/build_ios_release.sh` |
+| Red **DEMO DATA** strip in the app | built without `API_BASE_URL` | build with `src/qatys/tool/build_ios_release.sh` |
 | No push, `notification.sent_at` stays empty | `FCM_SERVICE_ACCOUNT_JSON` empty or from another project | Render logs show `FCM not configured` or the FCM error |
 | `sent_at` is set but the iPhone shows nothing | notifications not allowed, or the APNs key / `GoogleService-Info.plist` is for another bundle id | iPhone Settings → Notifications → Qatys; `testflight.md` section 0 |
 | No push after a reseed | the reseed deleted the push tokens | log out and log in on every phone |

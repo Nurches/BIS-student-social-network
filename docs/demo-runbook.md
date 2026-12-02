@@ -18,7 +18,7 @@ registrations. The seed has no event called "Career Day": it is published live.
 
 ## 1. When to reseed
 
-`server/seed.py` **deletes every table**: every registration, notification, the members' test
+`src/server/seed.py` **deletes every table**: every registration, notification, the members' test
 rows and **every phone's push token**. So:
 
 1. **Only after** Laila (`/data-checks` run), Madina (TC-07, TC-08, app cases) and Akbota
@@ -54,7 +54,7 @@ live **in one reseed**:
    a *pending request* of `akbota@` — the demo approves it in `/admin` → **Requests**.
 4. **Push at once.** During the 3–5 minute redeploy the old code reads v4 fine; only creating
    a community in `/admin` fails until the new code is live.
-5. Upload the new TestFlight build (`qatys/tool/build_ios_release.sh`): the old build cannot
+5. Upload the new TestFlight build (`src/qatys/tool/build_ios_release.sh`): the old build cannot
    read an inbox that contains a `community_approved` notification.
 
 Without a reseed, `docs/migrations/003_…` then `004_…` upgrade the data in place (psql).
@@ -78,7 +78,7 @@ without errors, new code does not run on v4. So: **commit, reseed, push** — th
    past events (Python meetup, LinkedIn profile workshop) that have check-ins and ratings
    (so `/admin` → **Analytics** is not empty) and posters on three open events.
 3. **Push at once**; Render redeploys in 3–5 minutes (`requirements.txt` adds Pillow).
-4. New TestFlight build (`qatys/tool/build_ios_release.sh`): only it shows posters, the ticket
+4. New TestFlight build (`src/qatys/tool/build_ios_release.sh`): only it shows posters, the ticket
    and the rating form. The old build keeps working on v5.
 
 Without a reseed: `psql "$DATABASE_URL" -f docs/migrations/005_checkin_feedback_posters.sql`.
@@ -102,7 +102,7 @@ Demo chain of Week 13 (the whole event cycle, about 4 minutes):
 curl -s -m 90 https://qatys-api.onrender.com/api/v1/health
 
 # 2. Reseed from the laptop. The Neon URL is in the Neon console, never in git or chat.
-cd server && source .venv/bin/activate
+cd src/server && source .venv/bin/activate
 export DATABASE_URL='postgresql://…neon.tech/neondb?sslmode=require'
 export JWT_SECRET=not-used-by-seed-but-required-32chars
 # Only if the read-only role is used on Render: the same value as there.

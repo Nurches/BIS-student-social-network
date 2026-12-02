@@ -51,7 +51,7 @@ Python or HTML changes. Laila's commits to that file are her evidence of contrib
 
 ## 4. Check file
 
-**Location:** `server/app/checks/data_checks.sql` (shipped in the Docker image).
+**Location:** `src/server/app/checks/data_checks.sql` (shipped in the Docker image).
 Add a short pointer in `docs/README.md` and `docs/team/laila.md` to this path. The initial
 content is the file delivered with this spec (`data_checks.sql`, 9 checks).
 
@@ -144,7 +144,7 @@ Document it in `docs/api.md` under a new section "Tools (not part of the product
 
 ## 8. Page (`/data-checks`)
 
-Single static HTML file in `server/app/static/data_checks.html`, same style and login approach
+Single static HTML file in `src/server/app/static/data_checks.html`, same style and login approach
 as `/admin` (reuse its login form and token handling; token kept in `sessionStorage`, cleared
 on Log out). No build step, no external scripts.
 
@@ -194,9 +194,9 @@ query is wrong" into "the query is proven to catch the problem". Mention them in
 
 ## 10. Deliverables and definition of done
 
-- `server/app/checks/data_checks.sql` (initial content from this spec), loader, runner, router, page.
+- `src/server/app/checks/data_checks.sql` (initial content from this spec), loader, runner, router, page.
 - Tests above, all green; `ruff` clean.
-- `docs/api.md` (Tools section), `server/README.md` (how to run checks locally), `docs/team/laila.md` (link to the page, how to add a check).
+- `docs/api.md` (Tools section), `src/server/README.md` (how to run checks locally), `docs/team/laila.md` (link to the page, how to add a check).
 - `DATA_CHECK_EMAILS` and optional `DATABASE_URL_READONLY` added to `render.yaml` / deployment docs.
 - Entry in `docs/project-status.md` milestone log.
 - Small commits; **one commit message per change, and Laila's later edits to the SQL file stay separate commits under her name.**

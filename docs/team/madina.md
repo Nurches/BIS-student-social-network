@@ -30,7 +30,7 @@ sends the results to Nurassyl; only then do statuses in the RTM change.
 
 ### Accounts
 
-Password for every demo account: see `server/README.md` (the seeded demo password).
+Password for every demo account: see `src/server/README.md` (the seeded demo password).
 
 | Account | Role | Use it for |
 |---|---|---|

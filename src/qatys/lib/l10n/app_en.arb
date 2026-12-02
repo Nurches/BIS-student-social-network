@@ -1,0 +1,627 @@
+{
+  "@@locale": "en",
+  "appTagline": "All KBTU events in one feed",
+  "errNoConnection": "No connection to the server. Check the Wi-Fi login page or switch to mobile data.",
+  "errServerRetry": "Something went wrong on the server. Please try again.",
+  "errServer": "Something went wrong on the server.",
+  "tryAgain": "Try again",
+  "retry": "Retry",
+  "refresh": "Refresh",
+  "sendNow": "Send now",
+  "open": "Open",
+  "undo": "Undo",
+  "newEventPush": "New event",
+  "newEventTitle": "New event: {title}",
+  "@newEventTitle": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "language": "Language",
+  "languageSystem": "Phone language",
+  "loginWelcome": "Welcome back",
+  "loginSubtitle": "Sign in with your university account",
+  "fieldUniversityEmail": "University email",
+  "fieldPassword": "Password",
+  "hidePassword": "Hide password",
+  "showPassword": "Show password",
+  "enterPassword": "Enter your password",
+  "signIn": "Sign in",
+  "goToSignUp": "New here? Create an account",
+  "demoMode": "Demo mode: {email} / {password}",
+  "@demoMode": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      },
+      "password": {
+        "type": "String"
+      }
+    }
+  },
+  "enterUniversityEmail": "Enter your university email",
+  "useUniversityEmail": "Use your university email (name@kbtu.kz)",
+  "loginWrong": "Wrong email or password.",
+  "loginNotUniversity": "Only university accounts (name@kbtu.kz) can sign in.",
+  "loginLocked": "Too many failed attempts. The account is locked. {retry}",
+  "@loginLocked": {
+    "placeholders": {
+      "retry": {
+        "type": "String"
+      }
+    }
+  },
+  "tryAgainInMinutes": "{minutes, plural, =1{Try again in 1 minute.} other{Try again in {minutes} minutes.}}",
+  "@tryAgainInMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "signUpTitle": "Create an account",
+  "signUpIntro": "Join Qatys with your KBTU email. Then follow the clubs you like and never miss a registration again.",
+  "fieldFullName": "Full name",
+  "enterName": "Enter your name",
+  "atLeast8": "At least 8 characters",
+  "repeatPassword": "Repeat the password",
+  "passwordsDiffer": "The passwords do not match",
+  "createAccount": "Create account",
+  "haveAccount": "I already have an account",
+  "passwordNote": "Your password is stored only as a bcrypt hash. Five wrong passwords lock the account for 15 minutes.",
+  "regCreated": "Your account was created. Sign in with it.",
+  "regEmailTaken": "An account with this email already exists. Sign in instead.",
+  "regNotUniversity": "Only university accounts (name@kbtu.kz) can sign up.",
+  "regTooShort": "The password needs at least 8 characters.",
+  "regTooLong": "The password is too long (at most 72 characters).",
+  "tabFeed": "Feed",
+  "tabExplore": "Explore",
+  "tabMyEvents": "My events",
+  "tabProfile": "Profile",
+  "logOut": "Log out",
+  "statRegistered": "Registered",
+  "statWaiting": "Waiting list",
+  "statFollowing": "Following",
+  "howItWorks": "How Qatys works",
+  "aboutQatys": "About Qatys",
+  "aboutText": "All KBTU events in one feed, with a notification the moment they are published. Semester project of the course Basics of Information Systems, Fall 2026.",
+  "signOutPhone": "Sign out of this phone",
+  "signOutPhoneHint": "Removes your account, saved events and notifications from this phone.",
+  "how1": "Follow the clubs and offices you care about.",
+  "how2": "Get a notification the moment they publish an event.",
+  "how3": "Register in one tap. If it is full, join the waiting list.",
+  "how4": "Someone cancels? The first on the waiting list gets the place and a notification.",
+  "notifications": "Notifications",
+  "notifUnavailable": "Not available in this build",
+  "notifOn": "On: you get a notification for every new event",
+  "notifOff": "Off: tap to turn on",
+  "feedServerProblem": "The server had a problem. Showing the last saved events.",
+  "savedEventsFrom": "Saved events from {date}.",
+  "@savedEventsFrom": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "pendingOne": "\"{title}\": waiting to be sent.",
+  "@pendingOne": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "pendingMany": "{count} actions waiting to be sent.",
+  "@pendingMany": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "feedEmptyTitle": "No upcoming events",
+  "feedEmptyText": "Events from the communities you follow appear here as soon as they are published. You get a notification too.",
+  "findCommunities": "Find communities to follow",
+  "nothingHere": "Nothing here",
+  "filterMineEmpty": "You have not registered for any of these events yet.",
+  "filterOpenEmpty": "Every event in your feed is full right now.",
+  "showAllEvents": "Show all events",
+  "loadMore": "Load more events",
+  "yourFeed": "Your feed",
+  "feedCount": "{count, plural, =1{1 event open for registration in communities you follow} other{{count} events open for registration in communities you follow}}",
+  "@feedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "goodNight": "Good night",
+  "goodMorning": "Good morning",
+  "goodAfternoon": "Good afternoon",
+  "goodEvening": "Good evening",
+  "greetingName": "{hello}, {name}",
+  "@greetingName": {
+    "placeholders": {
+      "hello": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "greetingDate": "{date} · what is on at KBTU",
+  "@greetingDate": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "filterAll": "All",
+  "filterOpen": "Places left",
+  "filterMine": "My registrations",
+  "pillCancelled": "Cancelled",
+  "pillRegistered": "Registered ✓",
+  "pillWaiting": "Waiting list",
+  "pillWaitingPos": "Waiting list · #{position}",
+  "@pillWaitingPos": {
+    "placeholders": {
+      "position": {
+        "type": "int"
+      }
+    }
+  },
+  "cardStarts": "Starts {date}",
+  "@cardStarts": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "cardMoved": "Moved · was {date}",
+  "@cardMoved": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "cardCancelled": "The organiser cancelled this event.",
+  "cardRegisterBy": "Register by {date} ({left})",
+  "@cardRegisterBy": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "left": {
+        "type": "String"
+      }
+    }
+  },
+  "cardFull": "Full · waiting list open",
+  "cardFree": "{free} of {limit} places free",
+  "@cardFree": {
+    "placeholders": {
+      "free": {
+        "type": "int"
+      },
+      "limit": {
+        "type": "int"
+      }
+    }
+  },
+  "leftClosed": "closed",
+  "leftDays": "{n, plural, =1{in 1 day} other{in {n} days}}",
+  "@leftDays": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "leftHours": "{n, plural, =1{in 1 hour} other{in {n} hours}}",
+  "@leftHours": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "leftMinutes": "{n, plural, =1{in 1 minute} other{in {n} minutes}}",
+  "@leftMinutes": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "agoJustNow": "just now",
+  "agoMinutes": "{n} min ago",
+  "@agoMinutes": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "agoHours": "{n} h ago",
+  "@agoHours": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "agoYesterday": "yesterday",
+  "agoDays": "{n} days ago",
+  "@agoDays": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "eventTitle": "Event",
+  "eventGone": "This event is no longer published.",
+  "cancelledNotice": "Cancelled by the organiser. It will not take place; nothing else to do.",
+  "movedNotice": "Moved to {now} (was {was}).",
+  "@movedNotice": {
+    "placeholders": {
+      "now": {
+        "type": "String"
+      },
+      "was": {
+        "type": "String"
+      }
+    }
+  },
+  "factRegisterBy": "Register by",
+  "factFreePlaces": "Free places",
+  "freeNone": "None — waiting list open",
+  "freeOf": "{free} of {limit}",
+  "@freeOf": {
+    "placeholders": {
+      "free": {
+        "type": "int"
+      },
+      "limit": {
+        "type": "int"
+      }
+    }
+  },
+  "factStarts": "Starts",
+  "factWhere": "Where",
+  "noDescription": "No description.",
+  "posterOf": "Poster of {title}",
+  "@posterOf": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "eventCancelled": "Event cancelled",
+  "eventCancelledReleased": "Event cancelled · your place is released",
+  "pendingRegister": "Registration saved offline — not sent yet.",
+  "pendingCancel": "Cancellation saved offline — not sent yet.",
+  "checkedInAt": "Checked in at {time}",
+  "@checkedInAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "rateEvent": "Rate this event",
+  "yourRating": "Your rating",
+  "notCheckedIn": "You were not checked in at the door, so this event cannot be rated.",
+  "ticket": "Ticket",
+  "cancelRegistration": "Cancel registration",
+  "onWaitingList": "You are on the waiting list.",
+  "waitingNumber": "You are number {position} on the waiting list.",
+  "@waitingNumber": {
+    "placeholders": {
+      "position": {
+        "type": "int"
+      }
+    }
+  },
+  "leaveWaiting": "Leave waiting list",
+  "registrationClosed": "Registration closed",
+  "joinWaiting": "Join waiting list",
+  "register": "Register",
+  "cancelDialogTitle": "Cancel your registration?",
+  "cancelDialogBody": "Your place goes to the next student on the waiting list.",
+  "keepPlace": "Keep my place",
+  "msgSavedRemoved": "Saved action removed.",
+  "msgSavedOffline": "No connection to the server. Saved — it will be sent as soon as the server is reachable.",
+  "msgRegistered": "You're registered.",
+  "msgWaitListed": "The event is full. You are number {position} on the waiting list — you get a notification if a place frees up.",
+  "@msgWaitListed": {
+    "placeholders": {
+      "position": {
+        "type": "int"
+      }
+    }
+  },
+  "msgAlreadyRegistered": "You are already registered.",
+  "msgRegClosed": "Registration for this event is closed.",
+  "msgRegEventCancelled": "The organiser cancelled this event, so registration is closed.",
+  "msgCancelled": "Registration cancelled.",
+  "msgNotRegistered": "You were not registered for this event.",
+  "msgEventStarted": "The event has already started; it can no longer be cancelled.",
+  "msgEventCancelledReleased": "The organiser cancelled the whole event; your place is released.",
+  "msgAlreadyCheckedIn": "You are already checked in at this event; the place is yours.",
+  "refreshTicket": "Refresh ticket",
+  "noTicketYet": "No ticket yet",
+  "noTicketWaiting": "You are on the waiting list. A ticket appears here as soon as a place frees up — you get a notification.",
+  "ticketCancelledText": "The organiser cancelled this event. No ticket needed.",
+  "notRegistered": "You are not registered",
+  "notRegisteredText": "Register for the event first; the ticket comes with a confirmed place.",
+  "ticketNotLoaded": "Ticket not loaded",
+  "ticketNoConnection": "No connection to the server. Open the ticket once while online and it stays on this phone.",
+  "ticketServerError": "Something went wrong on the server. Pull to try again.",
+  "ticketOffline": "Offline copy — it still works at the door.",
+  "ticketQr": "Ticket QR code",
+  "code": "Code",
+  "codeSpoken": "Code {code}",
+  "@codeSpoken": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "showAtDoor": "Show this at the door. Check-in opens {date}.",
+  "@showAtDoor": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "ticketFootnote": "One ticket lets one person in once. Turn the screen brightness up if the scanner does not read it.",
+  "rating1": "Poor",
+  "rating2": "Fair",
+  "rating3": "Good",
+  "rating4": "Very good",
+  "rating5": "Excellent",
+  "feedbackNotSent": "Not sent: no connection to the server. Try again.",
+  "howWas": "How was {title}?",
+  "@howWas": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "feedbackAnonymous": "The organiser sees your rating and comment, not your name.",
+  "starTooltip": "{star} of 5 — {word}",
+  "@starTooltip": {
+    "placeholders": {
+      "star": {
+        "type": "int"
+      },
+      "word": {
+        "type": "String"
+      }
+    }
+  },
+  "tapAStar": "Tap a star",
+  "commentLabel": "Comment (optional)",
+  "commentHint": "What was good, what to improve",
+  "sendRating": "Send rating",
+  "ratingFinal": "A rating cannot be changed after it is sent.",
+  "fbThanks": "Thank you! You rated it {rating} of 5 ({word}).",
+  "@fbThanks": {
+    "placeholders": {
+      "rating": {
+        "type": "int"
+      },
+      "word": {
+        "type": "String"
+      }
+    }
+  },
+  "fbNotCheckedIn": "Only students checked in at the door can rate this event.",
+  "fbTooEarly": "Rating opens when the event ends.",
+  "fbAlready": "You have already rated this event.",
+  "fbCancelled": "The event was cancelled, so it cannot be rated.",
+  "starsLabel": "{rating} of 5 stars",
+  "@starsLabel": {
+    "placeholders": {
+      "rating": {
+        "type": "int"
+      }
+    }
+  },
+  "refreshMyEvents": "Refresh my events",
+  "noRegistrations": "No registrations yet",
+  "noRegistrationsText": "Register for an event and it shows up here, with your place on the waiting list if it is full.",
+  "browseFeed": "Browse the feed",
+  "sectionUpcoming": "Upcoming",
+  "sectionCancelled": "Cancelled",
+  "sectionPast": "Past",
+  "checkedIn": "Checked in",
+  "showTicket": "Show ticket",
+  "inboxEmptyTitle": "No notifications yet",
+  "inboxEmptyText": "New events of the communities you follow, a place from the waiting list, a cancelled or moved event and the answer to your community request appear here.",
+  "inboxLoadFailed": "Could not load the notifications.",
+  "nPromoted": "You got a place: {title}",
+  "@nPromoted": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "nCancelled": "Cancelled: {title}",
+  "@nCancelled": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "nMoved": "Moved: {title}",
+  "@nMoved": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "nMovedNow": "Moved: {title} · now {date}",
+  "@nMovedNow": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "nApproved": "Approved: {name} is now a community",
+  "@nApproved": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "studentUnion": "Student Union",
+  "newBadge": "New",
+  "notificationsNew": "Notifications, {count} new",
+  "@notificationsNew": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "refreshCommunities": "Refresh communities",
+  "requestCommunity": "Request a community",
+  "searchHint": "Search clubs and offices",
+  "nothingFound": "Nothing found",
+  "nothingFoundHint": "Try another word, for example \"club\" or \"career\".",
+  "requestSent": "Request for \"{name}\" sent. The Student Union will review it.",
+  "@requestSent": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "myRequests": "My requests",
+  "following": "Following",
+  "discover": "Discover",
+  "confirmedBySU": "Confirmed by the Student Union",
+  "followers": "{n, plural, =1{1 follower} other{{n} followers}}",
+  "@followers": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "openEventsCount": "{n, plural, =1{1 open event} other{{n} open events}}",
+  "@openEventsCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "community": "Community",
+  "notConfirmedYet": "Not confirmed by the Student Union yet",
+  "followingNote": "Its events are in your feed, and you get a notification for each new one.",
+  "followNote": "Follow to see its events in your feed and get a notification for each new one.",
+  "openEvents": "Open events",
+  "noOpenEvents": "No open events right now",
+  "noOpenEventsText": "New events appear here as soon as they are published.",
+  "eventsLoadFailed": "Could not load the events.",
+  "inReview": "In review",
+  "followNoConnection": "No connection to the server. Try again.",
+  "followFailed": "Could not change it. Try again.",
+  "followingButton": "Following",
+  "follow": "Follow",
+  "requestNameTaken": "A community with this name already exists.",
+  "requestLimit": "You already have 3 requests waiting. Wait for the Student Union to answer one of them.",
+  "requestNoConnection": "No connection to the server. Your request is not sent yet.",
+  "nameLabel": "Name",
+  "nameHint": "For example: Chess Club",
+  "atLeast3": "At least 3 characters.",
+  "descLabel": "What will it do? (optional)",
+  "descHint": "Weekly blitz tournaments and lessons for beginners",
+  "requestsMax": "You have 3 requests waiting — the most at once.",
+  "requestsLeft": "{n, plural, =1{You can send 1 more request while others wait.} other{You can send {n} more requests while others wait.}}",
+  "@requestsLeft": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "sendToSU": "Send to the Student Union",
+  "howItWorksTitle": "How it works",
+  "reqStep1": "You send the name and what the community will do.",
+  "reqStep2": "A Student Union moderator approves or rejects it.",
+  "reqStep3": "Approved: you get a notification and publish events in the admin panel. You are the owner.",
+  "statusApproved": "Approved",
+  "statusRejected": "Rejected",
+  "reqSentAt": "Sent {date}. The Student Union answers here and with a notification.",
+  "@reqSentAt": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "reqApprovedAt": "Approved {date}. Publish its events in the admin panel.",
+  "@reqApprovedAt": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "reqRejectedAt": "Rejected {date}.",
+  "@reqRejectedAt": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "reqReason": "Reason: {reason}",
+  "@reqReason": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "announcements": "Announcements",
+  "happeningOnCampus": "Happening on campus",
+  "annFull": "Full · join the waiting list",
+  "annPlacesLeft": "{n, plural, =1{1 place left} other{{n} places left}}",
+  "@annPlacesLeft": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "closesToday": "Closes today",
+  "notifPromptTitle": "Turn on notifications?",
+  "notifPromptBody": "We notify you the moment a community you follow publishes an event, so you can register before the places run out.",
+  "notNow": "Not now",
+  "turnOn": "Turn on"
+}

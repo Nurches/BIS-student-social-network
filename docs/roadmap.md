@@ -87,10 +87,10 @@ Update `docs/api.md` and add `docs/migrations/002_contract_fixes.sql` (keep `sch
 
 ### M1 — Server skeleton, auth, deploy — target: Week 11 lesson
 
-Create `server/` (Python 3.12, FastAPI, SQLAlchemy 2 or plain `psycopg` 3, pydantic settings, pytest).
+Create `src/server/` (Python 3.12, FastAPI, SQLAlchemy 2 or plain `psycopg` 3, pydantic settings, pytest).
 
 ```
-server/
+src/server/
   app/main.py, config.py, db.py
   app/routers/{health,auth,feed,events,registrations,devices,admin}.py
   app/services/   # business rules live here, not in routers
@@ -150,7 +150,7 @@ server/
 
 - Security pass (input with Akbota's checklist, section 6): JWT secret from env, CORS restricted, request size limits, rate limit on `/auth/login`, no stack traces in production errors, passwords never logged.
 - NFR-01 check: a small load test (`locust` or `k6`) on `/feed` with recorded p95; if 1000 concurrent users is unrealistic on the free tier, record the measured number honestly and explain the limitation.
-- Release: **TestFlight** build with the live `API_BASE_URL` (`qatys/tool/build_ios_release.sh`, `docs/testflight.md`), installed on phones A, B and C.
+- Release: **TestFlight** build with the live `API_BASE_URL` (`src/qatys/tool/build_ios_release.sh`, `docs/testflight.md`), installed on phones A, B and C.
 - `docs/deployment.md`: run the whole system from zero on another computer (Laila or Akbota executes it as evidence).
 - `docs/network-map.md` (Week 10 lecture, SIS 9): phone → HTTPS → FastAPI on Render → PostgreSQL; FCM path; one likely failure and what the user sees.
 
@@ -184,12 +184,12 @@ Buffer: if M1 slips, M2 moves fully into Week 12 and M5 is reduced to reachabili
 
 ## 6. Team ownership and evidence
 
-The agent implements code; the other members own checkable artifacts that use that code. The agent should keep the system easy for them to inspect: Swagger UI enabled, seed data with readable names, `server/README.md` with copy-paste commands.
+The agent implements code; the other members own checkable artifacts that use that code. The agent should keep the system easy for them to inspect: Swagger UI enabled, seed data with readable names, `src/server/README.md` with copy-paste commands.
 
 | Member | Area | Recurring artifact (updated every check) |
 |---|---|---|
 | Nurassyl Turarbek | Application & Development | Working milestone demo, commits, explanation of what AI generated, what was changed and how it was tested |
-| Taubay Laila | Data & Database | `server/app/checks/data_checks.sql` — 10 integrity checks (C01–C10) run live on `/data-checks`, results table + screenshot; C07 fix of the sample data; `faculty` table; executes `deployment.md` on her laptop (`docs/team/laila.md`) |
+| Taubay Laila | Data & Database | `src/server/app/checks/data_checks.sql` — 10 integrity checks (C01–C10) run live on `/data-checks`, results table + screenshot; C07 fix of the sample data; `faculty` table; executes `deployment.md` on her laptop (`docs/team/laila.md`) |
 | Shpanova Madina | Testing & Integration | `docs/test_cases_and_rtm.xlsx` — TC-01…TC-08 run by her (Swagger + her iPhone), U-01…U-04 with the original text, defect log D-01…D-03, RTM status (`docs/team/madina.md`) |
 | Nurkasymova Akbota | Architecture & Security | `docs/team/akbota/run_checks.sh` (security checks S-01…S-09 on the live API), findings A-01…A-07, roles matrix with *Implemented*, `network-map.md`; soft delete (`docs/team/akbota.md`) |
 | Ualikhan Gulnazym | Requirements & UX | User flow (FigJam), usability test with 3 students + SUS (`docs/team/gulnazym/`), 3 interface changes with before/after in Week 12 (`docs/team/gulnazym.md`) |
@@ -220,7 +220,7 @@ Fallback order if something fails live: second phone → recorded video of the s
 | Risk / limitation | Impact | Response |
 |---|---|---|
 | Backend not started, 5 weeks left | High | M1 starts immediately; scope cuts in section 5 buffer |
-| All code is written by one person (bus factor 1) | High | `deployment.md`, `server/README.md`; another member runs the system from zero in M6 |
+| All code is written by one person (bus factor 1) | High | `deployment.md`, `src/server/README.md`; another member runs the system from zero in M6 |
 | Render free tier sleeps (cold start ~30–60 s) | Medium | Warm-up step in the demo; reachability check in the app |
 | Firebase setup needs manual steps and keys | Medium | Owner does it before M4; keys only in env vars |
 | NFR-01 (1000 users) cannot be proven on a free tier | Low | Measure and report honestly; explain the scaling path (indexes, caching, paid tier) |
