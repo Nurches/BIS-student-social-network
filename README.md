@@ -28,9 +28,10 @@ they follow:
 * every follower gets a **push notification** at once and sees the event in the feed;
 * a student registers in one tap; when the event is full they join the **waiting list** and get
   the place (and a push) when someone cancels;
-* at the door the student shows a **QR ticket**; the organiser checks them in from the admin
-  panel, and after the event the student can **rate** it;
-* the Student Union moderates communities and students in the **admin panel** (`/admin`).
+* at the door the student shows a **QR ticket**; the organiser scans it with the phone's camera
+  in the app's admin panel (or from `/admin`), and after the event the student can **rate** it;
+* the Student Union moderates communities and students in the **admin panel**: in the app
+  (Profile → Admin panel) or on the web (`/admin`).
 
 Aim, objectives and analysis: [`docs/`](#documents).
 
@@ -39,9 +40,9 @@ Aim, objectives and analysis: [`docs/`](#documents).
 | Component | Status | What is done | Code |
 |---|---|---|---|
 | **5+ functions** | Works | 1) sign-up / login with a `@kbtu.kz` email and lockout; 2) follow communities → personal feed; 3) register / waiting list with automatic promotion; 4) push notifications (publish, place freed, cancel, reschedule); 5) QR ticket and check-in; 6) rating after the event; 7) request a new community; 8) offline feed, ticket and queued taps | [`src/qatys/lib/features/`](src/qatys/lib/features), [`src/server/app/services/`](src/server/app/services) |
-| **Multi-language** | Works (mobile app) | The whole app in **English, Russian and Kazakh**: Profile → Language (also on the login screen), saved on the phone; dates and plurals per language. The admin panel is in English only. | [`src/qatys/lib/l10n/`](src/qatys/lib/l10n), [`language_picker.dart`](src/qatys/lib/features/profile/presentation/language_picker.dart) |
+| **Multi-language** | Works (mobile app) | The whole app in **English, Russian and Kazakh**: Profile → Language (also on the login screen), saved on the phone; dates and plurals per language. The in-app admin panel too; the `/admin` web page is in English only. | [`src/qatys/lib/l10n/`](src/qatys/lib/l10n), [`language_picker.dart`](src/qatys/lib/features/profile/presentation/language_picker.dart) |
 | **Search** | Works | App: Explore → search clubs and offices by name or description. Admin panel: search events by title, students by name or email. | [`explore_screen.dart`](src/qatys/lib/features/community/presentation/explore_screen.dart), [`admin.html`](src/server/app/static/admin.html) |
-| **Admin panel** | Works | `/admin` (web): publish, edit, reschedule, cancel events; participants (CSV); QR check-in; analytics (attendance, no-show, ratings); communities and requests; students (unlock, moderator role); test push and delivery log | [`admin.html`](src/server/app/static/admin.html), [`routers/admin_panel.py`](src/server/app/routers/admin_panel.py), [`services/admin_panel.py`](src/server/app/services/admin_panel.py) |
+| **Admin panel** | Works | `/admin` (web): publish, edit, reschedule, cancel events; participants (CSV); QR check-in; analytics (attendance, no-show, ratings); communities and requests; students (unlock, moderator role); test push and delivery log. **In the app** (Profile → Admin panel, for moderators and community owners): the same on the phone, with a **camera QR scanner** at the door and a poster from the photo library | [`admin.html`](src/server/app/static/admin.html), [`routers/admin_panel.py`](src/server/app/routers/admin_panel.py), [`services/admin_panel.py`](src/server/app/services/admin_panel.py), [`features/admin/`](src/qatys/lib/features/admin) |
 
 Deployed: API and admin panel at https://qatys-api.onrender.com/admin (free tier: the first
 request after a pause can take about a minute). The app is installed on iPhones through TestFlight.

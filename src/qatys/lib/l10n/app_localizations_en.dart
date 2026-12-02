@@ -982,4 +982,686 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get turnOn => 'Turn on';
+
+  @override
+  String get adminPanel => 'Admin panel';
+
+  @override
+  String get admRoleModerator => 'Student Union moderator: all communities';
+
+  @override
+  String get admRoleOwner => 'Organiser of your communities';
+
+  @override
+  String get admTabOverview => 'Overview';
+
+  @override
+  String get admTabEvents => 'Events';
+
+  @override
+  String get admTabCommunities => 'Communities';
+
+  @override
+  String get admTabStudents => 'Students';
+
+  @override
+  String get admTabAnalytics => 'Analytics';
+
+  @override
+  String get admScanTickets => 'Scan tickets';
+
+  @override
+  String get admNoCheckInNow =>
+      'No event has check-in open now. It opens 3 hours before the start.';
+
+  @override
+  String get admChooseEvent => 'Which event?';
+
+  @override
+  String admPendingRequests(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count community requests are waiting',
+      one: '1 community request is waiting',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get admNewEvent => 'New event';
+
+  @override
+  String get admEditEvent => 'Edit event';
+
+  @override
+  String get admOpenEvents => 'Registration open';
+
+  @override
+  String get admPublishedEvents => 'Published events';
+
+  @override
+  String get admCancelledEvents => 'Cancelled events';
+
+  @override
+  String get admCommunities => 'Communities';
+
+  @override
+  String get admSubscribers => 'Followers';
+
+  @override
+  String get admConfirmed => 'Confirmed';
+
+  @override
+  String get admWaiting => 'Waiting list';
+
+  @override
+  String get admWaitingList => 'Waiting list (in queue order)';
+
+  @override
+  String get admAttended => 'Came (checked in)';
+
+  @override
+  String get admPushesSent => 'Pushes delivered';
+
+  @override
+  String get admStudents => 'Students';
+
+  @override
+  String get admDevices => 'Phones with pushes';
+
+  @override
+  String get admPushLog => 'Push log';
+
+  @override
+  String admPushLogHint(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count not delivered yet',
+      one: '1 not delivered yet',
+      zero: 'Every push was delivered',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get admPushTest => 'Send a test push';
+
+  @override
+  String get admPushTestHint => 'To every phone signed in to your account';
+
+  @override
+  String admPushTestResult(int sent, int devices) {
+    return 'Test push: $sent of $devices phones accepted it.';
+  }
+
+  @override
+  String get admPushTestOff => 'Pushes are not set up on this server (FCM).';
+
+  @override
+  String admUpdatedAt(String time) {
+    return 'Updated at $time. Pull down to refresh.';
+  }
+
+  @override
+  String get admStateOpen => 'Registration open';
+
+  @override
+  String get admStateClosed => 'Registration closed';
+
+  @override
+  String get admStateLive => 'Live now';
+
+  @override
+  String get admStateFinished => 'Finished';
+
+  @override
+  String get admStateCancelled => 'Cancelled';
+
+  @override
+  String get admStateDraft => 'Draft';
+
+  @override
+  String get admFilterAll => 'All';
+
+  @override
+  String get admFilterUpcoming => 'Upcoming';
+
+  @override
+  String get admNoEvents => 'No events here';
+
+  @override
+  String get admNoEventsHint => 'Events of your communities will appear here.';
+
+  @override
+  String get admNoEventsPublish =>
+      'Tap “New event” to publish one: every follower gets a push.';
+
+  @override
+  String get admRating => 'Rating';
+
+  @override
+  String admRatingsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ratings',
+      one: '1 rating',
+      zero: 'no ratings',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get admEvent => 'Event';
+
+  @override
+  String admMovedFrom(String date) {
+    return 'Moved from $date';
+  }
+
+  @override
+  String admDeadlineAt(String date) {
+    return 'Registration until $date';
+  }
+
+  @override
+  String get admEdit => 'Edit';
+
+  @override
+  String get admPosterAdd => 'Add poster';
+
+  @override
+  String get admPosterReplace => 'Replace poster';
+
+  @override
+  String get admPosterRemove => 'Remove poster';
+
+  @override
+  String get admPosterSaved => 'Poster saved.';
+
+  @override
+  String get admPosterRemoved => 'Poster removed.';
+
+  @override
+  String get admNotifyAgain => 'Notify again';
+
+  @override
+  String admNotifyResult(int count, int queued) {
+    return 'New followers notified: $count; resent: $queued.';
+  }
+
+  @override
+  String get admFinishNow => 'Finish now';
+
+  @override
+  String get admFinishTitle => 'Finish the event now?';
+
+  @override
+  String get admFinishMessage =>
+      'The event ends at once and participants can rate it. Check-in stays open for 2 more hours.';
+
+  @override
+  String get admFinished => 'The event is finished. Ratings are open.';
+
+  @override
+  String get admCancelEvent => 'Cancel event';
+
+  @override
+  String get admCancelEventTitle => 'Cancel this event?';
+
+  @override
+  String admCancelEventMessage(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count registered students get a push. This cannot be undone.',
+      one: '1 registered student gets a push. This cannot be undone.',
+      zero: 'Nobody is registered yet. This cannot be undone.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String admCancelledNotified(int count) {
+    return 'Event cancelled. Notified: $count.';
+  }
+
+  @override
+  String get admCancel => 'Cancel';
+
+  @override
+  String get admParticipants => 'Participants';
+
+  @override
+  String get admNoParticipants => 'Nobody has registered yet.';
+
+  @override
+  String admCancelledRegistrations(int count) {
+    return 'Cancelled registrations ($count)';
+  }
+
+  @override
+  String admCheckedInAt(String time) {
+    return 'In at $time';
+  }
+
+  @override
+  String get admFeedback => 'Feedback';
+
+  @override
+  String get admComments => 'Comments (anonymous)';
+
+  @override
+  String get admSaved => 'Saved.';
+
+  @override
+  String get admPublished => 'Published. Followers are being notified.';
+
+  @override
+  String admPromoted(int count) {
+    return '$count moved up from the waiting list.';
+  }
+
+  @override
+  String admRescheduledNotified(int count) {
+    return '$count told about the new time.';
+  }
+
+  @override
+  String get admSave => 'Save';
+
+  @override
+  String get admPublish => 'Publish';
+
+  @override
+  String get admCreate => 'Create';
+
+  @override
+  String get admCommunity => 'Community';
+
+  @override
+  String get admFormTitle => 'Title';
+
+  @override
+  String get admFormDescription => 'Description';
+
+  @override
+  String get admFormLocation => 'Place';
+
+  @override
+  String get admFormLimit => 'Places';
+
+  @override
+  String get admFormLimitHint =>
+      'More places move students up from the waiting list.';
+
+  @override
+  String get admFormLimitInvalid => 'From 1 to 10000';
+
+  @override
+  String get admFormRequired => 'Required';
+
+  @override
+  String get admFormStarts => 'Starts';
+
+  @override
+  String get admFormDeadline => 'Registration deadline';
+
+  @override
+  String get admFormEnds => 'Ends';
+
+  @override
+  String get admFormEndsDefault => '2 hours after the start';
+
+  @override
+  String get admFormPick => 'Choose';
+
+  @override
+  String get admFormTimesRequired =>
+      'Choose the start and the registration deadline.';
+
+  @override
+  String get admFormTimesLocked =>
+      'The event has ended: its times can no longer change.';
+
+  @override
+  String get admFormRescheduleNote =>
+      'A new start time sends a push to everyone registered.';
+
+  @override
+  String get admRequests => 'Requests';
+
+  @override
+  String get admNoCommunities => 'No communities yet.';
+
+  @override
+  String get admConfirmedCommunity => 'Confirmed';
+
+  @override
+  String get admPendingCommunity => 'Waiting';
+
+  @override
+  String get admRejectedCommunity => 'Rejected';
+
+  @override
+  String admOwner(String name, String email) {
+    return 'Owner: $name ($email)';
+  }
+
+  @override
+  String admRequestedAt(String date) {
+    return 'Requested $date';
+  }
+
+  @override
+  String admCommunityCounts(int followers, int events, int open) {
+    return '$followers followers · $events events · $open open';
+  }
+
+  @override
+  String admRejectReason(String reason) {
+    return 'Reason: $reason';
+  }
+
+  @override
+  String get admApprove => 'Approve';
+
+  @override
+  String get admReject => 'Reject';
+
+  @override
+  String get admApprovedDone => 'Approved. The owner gets a push.';
+
+  @override
+  String get admRejectedDone =>
+      'Rejected. The student sees the reason in the app.';
+
+  @override
+  String get admRejectTitle => 'Reject the request?';
+
+  @override
+  String get admRejectHint => 'Reason for the student (optional)';
+
+  @override
+  String get admNewCommunity => 'New community';
+
+  @override
+  String get admEditCommunity => 'Edit community';
+
+  @override
+  String get admCommunityName => 'Name';
+
+  @override
+  String get admOwnerEmail => 'Owner\'s email';
+
+  @override
+  String get admOwnerEmailHint =>
+      'This account publishes the community\'s events';
+
+  @override
+  String get admConfirmedSwitch => 'Confirmed by the Student Union';
+
+  @override
+  String get admConfirmedSwitchHint =>
+      'Only a confirmed community can publish events';
+
+  @override
+  String get admCommunityCreated => 'Community created.';
+
+  @override
+  String get admSearchStudents => 'Name or email';
+
+  @override
+  String get admNoStudents => 'Nobody found';
+
+  @override
+  String get admNoStudentsHint => 'Try part of the name or the email.';
+
+  @override
+  String admStudentCounts(int subs, int regs, int devices, int owned) {
+    return 'Follows $subs · registrations $regs · phones $devices · owns $owned';
+  }
+
+  @override
+  String get admModeratorRole => 'Student Union moderator';
+
+  @override
+  String get admRoleGranted => 'Moderator role granted.';
+
+  @override
+  String get admRoleRemoved => 'Moderator role removed.';
+
+  @override
+  String get admUnlock => 'Unlock account';
+
+  @override
+  String get admUnlocked => 'Account unlocked.';
+
+  @override
+  String get admNoAnalytics => 'No numbers yet';
+
+  @override
+  String get admNoAnalyticsHint =>
+      'Attendance and ratings appear once an event has started.';
+
+  @override
+  String get admByCommunity => 'By community';
+
+  @override
+  String get admByEvent => 'By event';
+
+  @override
+  String admEventsHeld(int finished) {
+    String _temp0 = intl.Intl.pluralLogic(
+      finished,
+      locale: localeName,
+      other: 'Events held · $finished ended',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get admAttendance => 'Attendance';
+
+  @override
+  String get admNoShow => 'No-show';
+
+  @override
+  String admAttendedOf(int attended, int registered) {
+    return '$attended of $registered came';
+  }
+
+  @override
+  String get admNoPushes => 'No pushes yet';
+
+  @override
+  String get admNoPushesHint =>
+      'Publishing, moving or cancelling an event sends pushes.';
+
+  @override
+  String get admKindPublished => 'New event';
+
+  @override
+  String get admKindPromoted => 'Place from waiting list';
+
+  @override
+  String get admKindCancelled => 'Cancelled';
+
+  @override
+  String get admKindRescheduled => 'Moved';
+
+  @override
+  String get admKindApproved => 'Community approved';
+
+  @override
+  String admNotSent(int devices) {
+    String _temp0 = intl.Intl.pluralLogic(
+      devices,
+      locale: localeName,
+      other: 'Not delivered yet',
+      zero: 'Not delivered: no phone with pushes',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String admSentAt(String date) {
+    return 'Delivered $date';
+  }
+
+  @override
+  String get admCheckInTitle => 'Check-in at the door';
+
+  @override
+  String get admCheckManual =>
+      'No camera? Type the 6-character code from the ticket';
+
+  @override
+  String get admCheckCodeHint => 'e.g. K7Q2XM';
+
+  @override
+  String get admCheckButton => 'Check';
+
+  @override
+  String get admCheckIdle => 'Point the camera at the QR ticket';
+
+  @override
+  String get admCheckIdleDetail => 'The student opens My events → Ticket.';
+
+  @override
+  String get admCheckWelcome => 'Welcome! Let them in.';
+
+  @override
+  String get admCheckAlready => 'Ticket already used';
+
+  @override
+  String admCheckAlreadyDetail(String name, String time) {
+    return '$name came in at $time.';
+  }
+
+  @override
+  String get admCheckInvalid => 'Not a Qatys ticket';
+
+  @override
+  String get admCheckInvalidDetail => 'The code is wrong or the QR was forged.';
+
+  @override
+  String get admCheckOtherEvent => 'Ticket for another event';
+
+  @override
+  String get admCheckOtherEventDetail =>
+      'The ticket is genuine, but not for this event.';
+
+  @override
+  String get admCheckNotConfirmed => 'No place';
+
+  @override
+  String get admCheckNotConfirmedDetail =>
+      'The student is on the waiting list or cancelled.';
+
+  @override
+  String get admCheckNotOpen => 'Check-in is not open yet';
+
+  @override
+  String admCheckOpensAt(String date) {
+    return 'Opens $date.';
+  }
+
+  @override
+  String get admCheckClosed => 'Check-in has closed';
+
+  @override
+  String get admTorch => 'Torch';
+
+  @override
+  String get admCameraDenied =>
+      'Qatys has no access to the camera. Allow it in Settings, or type the code below.';
+
+  @override
+  String get admCameraError =>
+      'The camera cannot be started. Type the code below.';
+
+  @override
+  String get admErrNotAdmin =>
+      'This account is not a moderator and owns no community.';
+
+  @override
+  String get admErrModeratorOnly =>
+      'Only a Student Union moderator can do this.';
+
+  @override
+  String get admErrNotYourCommunity =>
+      'This event belongs to another community.';
+
+  @override
+  String get admErrNotConfirmedAdmin =>
+      'Only the owner of a confirmed community can publish.';
+
+  @override
+  String get admErrOwnRequest =>
+      'Your own request is reviewed by another moderator.';
+
+  @override
+  String get admErrNotPending => 'This request has already been reviewed.';
+
+  @override
+  String get admErrNameTaken => 'A community with this name already exists.';
+
+  @override
+  String get admErrStudentNotFound => 'No account with this email.';
+
+  @override
+  String get admErrNotFound => 'Not found. It may have been removed.';
+
+  @override
+  String get admErrEventCancelled => 'The event is cancelled.';
+
+  @override
+  String get admErrEventStarted =>
+      'The event has already started: it cannot be cancelled.';
+
+  @override
+  String get admErrEventNotStarted => 'The event has not started yet.';
+
+  @override
+  String get admErrEventFinished => 'The event has already ended.';
+
+  @override
+  String get admErrLimitBelow =>
+      'Fewer places than confirmed students: nobody may lose a place.';
+
+  @override
+  String get admErrDeadlinePast => 'The registration deadline is in the past.';
+
+  @override
+  String get admErrDeadlineAfterStart =>
+      'Registration must close before the event starts.';
+
+  @override
+  String get admErrStartPast => 'The new start time is in the past.';
+
+  @override
+  String get admErrEndBeforeStart => 'The end must be after the start.';
+
+  @override
+  String get admErrOwnRole => 'You cannot remove your own moderator role.';
+
+  @override
+  String get admErrPosterTooLarge => 'The picture is over 2 MB.';
+
+  @override
+  String get admErrPosterType => 'Use a JPEG, PNG or WebP picture.';
+
+  @override
+  String get admErrTooMany => 'Too many attempts. Wait a minute.';
+
+  @override
+  String get admErrInvalid => 'Check the fields: something does not fit.';
+
+  @override
+  String admErrCode(String code) {
+    return 'The server refused: $code';
+  }
 }

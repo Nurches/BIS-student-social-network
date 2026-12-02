@@ -974,4 +974,685 @@ class AppLocalizationsKk extends AppLocalizations {
 
   @override
   String get turnOn => 'Қосу';
+
+  @override
+  String get adminPanel => 'Әкімші панелі';
+
+  @override
+  String get admRoleModerator =>
+      'Студенттік кеңес модераторы: барлық қауымдастықтар';
+
+  @override
+  String get admRoleOwner => 'Қауымдастықтарыңыздың ұйымдастырушысы';
+
+  @override
+  String get admTabOverview => 'Шолу';
+
+  @override
+  String get admTabEvents => 'Іс-шаралар';
+
+  @override
+  String get admTabCommunities => 'Қауымдастықтар';
+
+  @override
+  String get admTabStudents => 'Студенттер';
+
+  @override
+  String get admTabAnalytics => 'Талдау';
+
+  @override
+  String get admScanTickets => 'Билеттерді сканерлеу';
+
+  @override
+  String get admNoCheckInNow =>
+      'Қазір кіру ашық іс-шара жоқ. Кіру басталуға 3 сағат қалғанда ашылады.';
+
+  @override
+  String get admChooseEvent => 'Қай іс-шара?';
+
+  @override
+  String admPendingRequests(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count қауымдастық өтінімі шешім күтуде',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get admNewEvent => 'Жаңа іс-шара';
+
+  @override
+  String get admEditEvent => 'Іс-шараны өзгерту';
+
+  @override
+  String get admOpenEvents => 'Тіркелу ашық';
+
+  @override
+  String get admPublishedEvents => 'Жарияланған іс-шаралар';
+
+  @override
+  String get admCancelledEvents => 'Тоқтатылған іс-шаралар';
+
+  @override
+  String get admCommunities => 'Қауымдастықтар';
+
+  @override
+  String get admSubscribers => 'Жазылушылар';
+
+  @override
+  String get admConfirmed => 'Расталған';
+
+  @override
+  String get admWaiting => 'Күту тізімі';
+
+  @override
+  String get admWaitingList => 'Күту тізімі (кезек бойынша)';
+
+  @override
+  String get admAttended => 'Келгендер (белгіленген)';
+
+  @override
+  String get admPushesSent => 'Жеткізілген push';
+
+  @override
+  String get admStudents => 'Студенттер';
+
+  @override
+  String get admDevices => 'Push қосылған телефондар';
+
+  @override
+  String get admPushLog => 'Push журналы';
+
+  @override
+  String admPushLogHint(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count әлі жеткізілмеді',
+      zero: 'Барлық push жеткізілді',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get admPushTest => 'Сынақ push жіберу';
+
+  @override
+  String get admPushTestHint => 'Аккаунтыңызға кірген барлық телефонға';
+
+  @override
+  String admPushTestResult(int sent, int devices) {
+    return 'Сынақ push: $devices телефонның $sent-і қабылдады.';
+  }
+
+  @override
+  String get admPushTestOff => 'Бұл серверде push бапталмаған (FCM).';
+
+  @override
+  String admUpdatedAt(String time) {
+    return '$time жаңартылды. Жаңарту үшін төмен тартыңыз.';
+  }
+
+  @override
+  String get admStateOpen => 'Тіркелу ашық';
+
+  @override
+  String get admStateClosed => 'Тіркелу жабық';
+
+  @override
+  String get admStateLive => 'Қазір өтуде';
+
+  @override
+  String get admStateFinished => 'Аяқталды';
+
+  @override
+  String get admStateCancelled => 'Тоқтатылды';
+
+  @override
+  String get admStateDraft => 'Жоба';
+
+  @override
+  String get admFilterAll => 'Барлығы';
+
+  @override
+  String get admFilterUpcoming => 'Алдағы';
+
+  @override
+  String get admNoEvents => 'Мұнда іс-шара жоқ';
+
+  @override
+  String get admNoEventsHint =>
+      'Қауымдастықтарыңыздың іс-шаралары осында шығады.';
+
+  @override
+  String get admNoEventsPublish =>
+      'Жариялау үшін «Жаңа іс-шара» түймесін басыңыз: барлық жазылушыға push келеді.';
+
+  @override
+  String get admRating => 'Баға';
+
+  @override
+  String admRatingsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count баға',
+      zero: 'баға жоқ',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get admEvent => 'Іс-шара';
+
+  @override
+  String admMovedFrom(String date) {
+    return '$date күнінен ауыстырылды';
+  }
+
+  @override
+  String admDeadlineAt(String date) {
+    return 'Тіркелу $date дейін';
+  }
+
+  @override
+  String get admEdit => 'Өзгерту';
+
+  @override
+  String get admPosterAdd => 'Постер қосу';
+
+  @override
+  String get admPosterReplace => 'Постерді ауыстыру';
+
+  @override
+  String get admPosterRemove => 'Постерді жою';
+
+  @override
+  String get admPosterSaved => 'Постер сақталды.';
+
+  @override
+  String get admPosterRemoved => 'Постер жойылды.';
+
+  @override
+  String get admNotifyAgain => 'Қайта хабарлау';
+
+  @override
+  String admNotifyResult(int count, int queued) {
+    return 'Жаңа жазылушыларға хабарланды: $count; қайта жіберілді: $queued.';
+  }
+
+  @override
+  String get admFinishNow => 'Қазір аяқтау';
+
+  @override
+  String get admFinishTitle => 'Іс-шараны қазір аяқтау керек пе?';
+
+  @override
+  String get admFinishMessage =>
+      'Іс-шара бірден аяқталады, қатысушылар оны бағалай алады. Кіру тағы 2 сағат ашық болады.';
+
+  @override
+  String get admFinished => 'Іс-шара аяқталды. Бағалау ашық.';
+
+  @override
+  String get admCancelEvent => 'Іс-шараны тоқтату';
+
+  @override
+  String get admCancelEventTitle => 'Бұл іс-шараны тоқтату керек пе?';
+
+  @override
+  String admCancelEventMessage(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Тіркелген $count студентке push келеді. Мұны қайтару мүмкін емес.',
+      zero: 'Әзірге ешкім тіркелмеген. Мұны қайтару мүмкін емес.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String admCancelledNotified(int count) {
+    return 'Іс-шара тоқтатылды. Хабарланды: $count.';
+  }
+
+  @override
+  String get admCancel => 'Болдырмау';
+
+  @override
+  String get admParticipants => 'Қатысушылар';
+
+  @override
+  String get admNoParticipants => 'Әзірге ешкім тіркелмеген.';
+
+  @override
+  String admCancelledRegistrations(int count) {
+    return 'Тоқтатылған жазылулар ($count)';
+  }
+
+  @override
+  String admCheckedInAt(String time) {
+    return '$time кірді';
+  }
+
+  @override
+  String get admFeedback => 'Пікірлер';
+
+  @override
+  String get admComments => 'Пікірлер (жасырын)';
+
+  @override
+  String get admSaved => 'Сақталды.';
+
+  @override
+  String get admPublished => 'Жарияланды. Жазылушыларға хабар жіберілуде.';
+
+  @override
+  String admPromoted(int count) {
+    return 'Күту тізімінен ауыстырылды: $count.';
+  }
+
+  @override
+  String admRescheduledNotified(int count) {
+    return 'Жаңа уақыт туралы хабарланды: $count.';
+  }
+
+  @override
+  String get admSave => 'Сақтау';
+
+  @override
+  String get admPublish => 'Жариялау';
+
+  @override
+  String get admCreate => 'Құру';
+
+  @override
+  String get admCommunity => 'Қауымдастық';
+
+  @override
+  String get admFormTitle => 'Атауы';
+
+  @override
+  String get admFormDescription => 'Сипаттама';
+
+  @override
+  String get admFormLocation => 'Орны';
+
+  @override
+  String get admFormLimit => 'Орын саны';
+
+  @override
+  String get admFormLimitHint =>
+      'Орын көбейсе, студенттер күту тізімінен ауысады.';
+
+  @override
+  String get admFormLimitInvalid => '1-ден 10000-ға дейін';
+
+  @override
+  String get admFormRequired => 'Міндетті';
+
+  @override
+  String get admFormStarts => 'Басталуы';
+
+  @override
+  String get admFormDeadline => 'Тіркелу мерзімі';
+
+  @override
+  String get admFormEnds => 'Аяқталуы';
+
+  @override
+  String get admFormEndsDefault => 'Басталғаннан кейін 2 сағат';
+
+  @override
+  String get admFormPick => 'Таңдау';
+
+  @override
+  String get admFormTimesRequired =>
+      'Басталуын және тіркелу мерзімін таңдаңыз.';
+
+  @override
+  String get admFormTimesLocked =>
+      'Іс-шара аяқталды: уақытын енді өзгертуге болмайды.';
+
+  @override
+  String get admFormRescheduleNote =>
+      'Жаңа басталу уақыты барлық тіркелгенге push жібереді.';
+
+  @override
+  String get admRequests => 'Өтінімдер';
+
+  @override
+  String get admNoCommunities => 'Әзірге қауымдастық жоқ.';
+
+  @override
+  String get admConfirmedCommunity => 'Расталған';
+
+  @override
+  String get admPendingCommunity => 'Күтуде';
+
+  @override
+  String get admRejectedCommunity => 'Қабылданбады';
+
+  @override
+  String admOwner(String name, String email) {
+    return 'Иесі: $name ($email)';
+  }
+
+  @override
+  String admRequestedAt(String date) {
+    return 'Өтінім: $date';
+  }
+
+  @override
+  String admCommunityCounts(int followers, int events, int open) {
+    return 'Жазылушы: $followers · іс-шара: $events · ашық: $open';
+  }
+
+  @override
+  String admRejectReason(String reason) {
+    return 'Себебі: $reason';
+  }
+
+  @override
+  String get admApprove => 'Мақұлдау';
+
+  @override
+  String get admReject => 'Қабылдамау';
+
+  @override
+  String get admApprovedDone => 'Мақұлданды. Иесіне push келеді.';
+
+  @override
+  String get admRejectedDone =>
+      'Қабылданбады. Студент себебін қосымшада көреді.';
+
+  @override
+  String get admRejectTitle => 'Өтінімді қабылдамау керек пе?';
+
+  @override
+  String get admRejectHint => 'Студентке себебі (міндетті емес)';
+
+  @override
+  String get admNewCommunity => 'Жаңа қауымдастық';
+
+  @override
+  String get admEditCommunity => 'Қауымдастықты өзгерту';
+
+  @override
+  String get admCommunityName => 'Атауы';
+
+  @override
+  String get admOwnerEmail => 'Иесінің поштасы';
+
+  @override
+  String get admOwnerEmailHint =>
+      'Бұл аккаунт қауымдастық іс-шараларын жариялайды';
+
+  @override
+  String get admConfirmedSwitch => 'Студенттік кеңес растаған';
+
+  @override
+  String get admConfirmedSwitchHint =>
+      'Тек расталған қауымдастық іс-шара жариялай алады';
+
+  @override
+  String get admCommunityCreated => 'Қауымдастық құрылды.';
+
+  @override
+  String get admSearchStudents => 'Аты немесе поштасы';
+
+  @override
+  String get admNoStudents => 'Ешкім табылмады';
+
+  @override
+  String get admNoStudentsHint =>
+      'Аттың немесе поштаның бір бөлігін жазып көріңіз.';
+
+  @override
+  String admStudentCounts(int subs, int regs, int devices, int owned) {
+    return 'Жазылым $subs · тіркелу $regs · телефон $devices · қауымдастық $owned';
+  }
+
+  @override
+  String get admModeratorRole => 'Студенттік кеңес модераторы';
+
+  @override
+  String get admRoleGranted => 'Модератор рөлі берілді.';
+
+  @override
+  String get admRoleRemoved => 'Модератор рөлі алынды.';
+
+  @override
+  String get admUnlock => 'Бұғаттан шығару';
+
+  @override
+  String get admUnlocked => 'Аккаунт бұғаттан шығарылды.';
+
+  @override
+  String get admNoAnalytics => 'Әзірге дерек жоқ';
+
+  @override
+  String get admNoAnalyticsHint =>
+      'Қатысу мен бағалар алғашқы іс-шара басталғанда шығады.';
+
+  @override
+  String get admByCommunity => 'Қауымдастықтар бойынша';
+
+  @override
+  String get admByEvent => 'Іс-шаралар бойынша';
+
+  @override
+  String admEventsHeld(int finished) {
+    String _temp0 = intl.Intl.pluralLogic(
+      finished,
+      locale: localeName,
+      other: 'Өткен іс-шаралар · аяқталғаны $finished',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get admAttendance => 'Қатысу';
+
+  @override
+  String get admNoShow => 'Келмегендер';
+
+  @override
+  String admAttendedOf(int attended, int registered) {
+    return '$registered адамның $attended-і келді';
+  }
+
+  @override
+  String get admNoPushes => 'Әзірге push жоқ';
+
+  @override
+  String get admNoPushesHint =>
+      'Push іс-шараны жариялағанда, ауыстырғанда немесе тоқтатқанда жіберіледі.';
+
+  @override
+  String get admKindPublished => 'Жаңа іс-шара';
+
+  @override
+  String get admKindPromoted => 'Күту тізімінен орын';
+
+  @override
+  String get admKindCancelled => 'Тоқтатылды';
+
+  @override
+  String get admKindRescheduled => 'Ауыстырылды';
+
+  @override
+  String get admKindApproved => 'Қауымдастық мақұлданды';
+
+  @override
+  String admNotSent(int devices) {
+    String _temp0 = intl.Intl.pluralLogic(
+      devices,
+      locale: localeName,
+      other: 'Әлі жеткізілмеді',
+      zero: 'Жеткізілмеді: push қосылған телефон жоқ',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String admSentAt(String date) {
+    return 'Жеткізілді: $date';
+  }
+
+  @override
+  String get admCheckInTitle => 'Іс-шараға кіру';
+
+  @override
+  String get admCheckManual =>
+      'Камера жоқ па? Билеттегі 6 таңбалы кодты енгізіңіз';
+
+  @override
+  String get admCheckCodeHint => 'мысалы K7Q2XM';
+
+  @override
+  String get admCheckButton => 'Тексеру';
+
+  @override
+  String get admCheckIdle => 'Камераны QR билетке бағыттаңыз';
+
+  @override
+  String get admCheckIdleDetail =>
+      'Студент «Менің іс-шараларым» → «Билет» ашады.';
+
+  @override
+  String get admCheckWelcome => 'Қош келдіңіз! Кіргізуге болады.';
+
+  @override
+  String get admCheckAlready => 'Билет қолданылған';
+
+  @override
+  String admCheckAlreadyDetail(String name, String time) {
+    return '$name $time кірген.';
+  }
+
+  @override
+  String get admCheckInvalid => 'Бұл Qatys билеті емес';
+
+  @override
+  String get admCheckInvalidDetail => 'Код қате немесе QR жалған.';
+
+  @override
+  String get admCheckOtherEvent => 'Басқа іс-шараның билеті';
+
+  @override
+  String get admCheckOtherEventDetail =>
+      'Билет шынайы, бірақ бұл іс-шараға емес.';
+
+  @override
+  String get admCheckNotConfirmed => 'Орын жоқ';
+
+  @override
+  String get admCheckNotConfirmedDetail =>
+      'Студент күту тізімінде немесе жазылуын тоқтатқан.';
+
+  @override
+  String get admCheckNotOpen => 'Кіру әлі ашылмаған';
+
+  @override
+  String admCheckOpensAt(String date) {
+    return '$date ашылады.';
+  }
+
+  @override
+  String get admCheckClosed => 'Кіру жабылды';
+
+  @override
+  String get admTorch => 'Шам';
+
+  @override
+  String get admCameraDenied =>
+      'Qatys камераға рұқсаты жоқ. Баптауларда рұқсат етіңіз немесе төменге кодты енгізіңіз.';
+
+  @override
+  String get admCameraError =>
+      'Камераны іске қосу мүмкін болмады. Төменге кодты енгізіңіз.';
+
+  @override
+  String get admErrNotAdmin =>
+      'Бұл аккаунт модератор емес және қауымдастығы жоқ.';
+
+  @override
+  String get admErrModeratorOnly =>
+      'Мұны тек Студенттік кеңес модераторы істей алады.';
+
+  @override
+  String get admErrNotYourCommunity => 'Бұл басқа қауымдастықтың іс-шарасы.';
+
+  @override
+  String get admErrNotConfirmedAdmin =>
+      'Тек расталған қауымдастық иесі жариялай алады.';
+
+  @override
+  String get admErrOwnRequest => 'Өз өтініміңізді басқа модератор қарайды.';
+
+  @override
+  String get admErrNotPending => 'Бұл өтінім қаралып қойған.';
+
+  @override
+  String get admErrNameTaken => 'Мұндай атаумен қауымдастық бар.';
+
+  @override
+  String get admErrStudentNotFound => 'Мұндай поштамен аккаунт жоқ.';
+
+  @override
+  String get admErrNotFound => 'Табылмады. Жойылған болуы мүмкін.';
+
+  @override
+  String get admErrEventCancelled => 'Іс-шара тоқтатылған.';
+
+  @override
+  String get admErrEventStarted =>
+      'Іс-шара басталып кетті: оны тоқтатуға болмайды.';
+
+  @override
+  String get admErrEventNotStarted => 'Іс-шара әлі басталмаған.';
+
+  @override
+  String get admErrEventFinished => 'Іс-шара аяқталып қойған.';
+
+  @override
+  String get admErrLimitBelow =>
+      'Орын расталған студенттерден аз: ешкім орнын жоғалтпауы керек.';
+
+  @override
+  String get admErrDeadlinePast => 'Тіркелу мерзімі өтіп кеткен.';
+
+  @override
+  String get admErrDeadlineAfterStart =>
+      'Тіркелу іс-шара басталғанға дейін жабылуы керек.';
+
+  @override
+  String get admErrStartPast => 'Жаңа басталу уақыты өтіп кеткен.';
+
+  @override
+  String get admErrEndBeforeStart => 'Аяқталуы басталуынан кейін болуы керек.';
+
+  @override
+  String get admErrOwnRole => 'Өзіңізден модератор рөлін алуға болмайды.';
+
+  @override
+  String get admErrPosterTooLarge => 'Сурет 2 МБ-тан үлкен.';
+
+  @override
+  String get admErrPosterType => 'JPEG, PNG немесе WebP суретін қолданыңыз.';
+
+  @override
+  String get admErrTooMany => 'Әрекет тым көп. Бір минут күтіңіз.';
+
+  @override
+  String get admErrInvalid => 'Өрістерді тексеріңіз: бірдеңе дұрыс емес.';
+
+  @override
+  String admErrCode(String code) {
+    return 'Сервер бас тартты: $code';
+  }
 }

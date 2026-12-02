@@ -623,5 +623,406 @@
   "notifPromptTitle": "Turn on notifications?",
   "notifPromptBody": "We notify you the moment a community you follow publishes an event, so you can register before the places run out.",
   "notNow": "Not now",
-  "turnOn": "Turn on"
+  "turnOn": "Turn on",
+  "adminPanel": "Admin panel",
+  "admRoleModerator": "Student Union moderator: all communities",
+  "admRoleOwner": "Organiser of your communities",
+  "admTabOverview": "Overview",
+  "admTabEvents": "Events",
+  "admTabCommunities": "Communities",
+  "admTabStudents": "Students",
+  "admTabAnalytics": "Analytics",
+  "admScanTickets": "Scan tickets",
+  "admNoCheckInNow": "No event has check-in open now. It opens 3 hours before the start.",
+  "admChooseEvent": "Which event?",
+  "admPendingRequests": "{count, plural, =1{1 community request is waiting} other{{count} community requests are waiting}}",
+  "@admPendingRequests": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "admNewEvent": "New event",
+  "admEditEvent": "Edit event",
+  "admOpenEvents": "Registration open",
+  "admPublishedEvents": "Published events",
+  "admCancelledEvents": "Cancelled events",
+  "admCommunities": "Communities",
+  "admSubscribers": "Followers",
+  "admConfirmed": "Confirmed",
+  "admWaiting": "Waiting list",
+  "admWaitingList": "Waiting list (in queue order)",
+  "admAttended": "Came (checked in)",
+  "admPushesSent": "Pushes delivered",
+  "admStudents": "Students",
+  "admDevices": "Phones with pushes",
+  "admPushLog": "Push log",
+  "admPushLogHint": "{count, plural, =0{Every push was delivered} =1{1 not delivered yet} other{{count} not delivered yet}}",
+  "@admPushLogHint": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "admPushTest": "Send a test push",
+  "admPushTestHint": "To every phone signed in to your account",
+  "admPushTestResult": "Test push: {sent} of {devices} phones accepted it.",
+  "@admPushTestResult": {
+    "placeholders": {
+      "sent": {
+        "type": "int"
+      },
+      "devices": {
+        "type": "int"
+      }
+    }
+  },
+  "admPushTestOff": "Pushes are not set up on this server (FCM).",
+  "admUpdatedAt": "Updated at {time}. Pull down to refresh.",
+  "@admUpdatedAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "admStateOpen": "Registration open",
+  "admStateClosed": "Registration closed",
+  "admStateLive": "Live now",
+  "admStateFinished": "Finished",
+  "admStateCancelled": "Cancelled",
+  "admStateDraft": "Draft",
+  "admFilterAll": "All",
+  "admFilterUpcoming": "Upcoming",
+  "admNoEvents": "No events here",
+  "admNoEventsHint": "Events of your communities will appear here.",
+  "admNoEventsPublish": "Tap “New event” to publish one: every follower gets a push.",
+  "admRating": "Rating",
+  "admRatingsCount": "{count, plural, =0{no ratings} =1{1 rating} other{{count} ratings}}",
+  "@admRatingsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "admEvent": "Event",
+  "admMovedFrom": "Moved from {date}",
+  "@admMovedFrom": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "admDeadlineAt": "Registration until {date}",
+  "@admDeadlineAt": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "admEdit": "Edit",
+  "admPosterAdd": "Add poster",
+  "admPosterReplace": "Replace poster",
+  "admPosterRemove": "Remove poster",
+  "admPosterSaved": "Poster saved.",
+  "admPosterRemoved": "Poster removed.",
+  "admNotifyAgain": "Notify again",
+  "admNotifyResult": "New followers notified: {count}; resent: {queued}.",
+  "@admNotifyResult": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "queued": {
+        "type": "int"
+      }
+    }
+  },
+  "admFinishNow": "Finish now",
+  "admFinishTitle": "Finish the event now?",
+  "admFinishMessage": "The event ends at once and participants can rate it. Check-in stays open for 2 more hours.",
+  "admFinished": "The event is finished. Ratings are open.",
+  "admCancelEvent": "Cancel event",
+  "admCancelEventTitle": "Cancel this event?",
+  "admCancelEventMessage": "{count, plural, =0{Nobody is registered yet. This cannot be undone.} =1{1 registered student gets a push. This cannot be undone.} other{{count} registered students get a push. This cannot be undone.}}",
+  "@admCancelEventMessage": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "admCancelledNotified": "Event cancelled. Notified: {count}.",
+  "@admCancelledNotified": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "admCancel": "Cancel",
+  "admParticipants": "Participants",
+  "admNoParticipants": "Nobody has registered yet.",
+  "admCancelledRegistrations": "Cancelled registrations ({count})",
+  "@admCancelledRegistrations": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "admCheckedInAt": "In at {time}",
+  "@admCheckedInAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "admFeedback": "Feedback",
+  "admComments": "Comments (anonymous)",
+  "admSaved": "Saved.",
+  "admPublished": "Published. Followers are being notified.",
+  "admPromoted": "{count} moved up from the waiting list.",
+  "@admPromoted": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "admRescheduledNotified": "{count} told about the new time.",
+  "@admRescheduledNotified": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "admSave": "Save",
+  "admPublish": "Publish",
+  "admCreate": "Create",
+  "admCommunity": "Community",
+  "admFormTitle": "Title",
+  "admFormDescription": "Description",
+  "admFormLocation": "Place",
+  "admFormLimit": "Places",
+  "admFormLimitHint": "More places move students up from the waiting list.",
+  "admFormLimitInvalid": "From 1 to 10000",
+  "admFormRequired": "Required",
+  "admFormStarts": "Starts",
+  "admFormDeadline": "Registration deadline",
+  "admFormEnds": "Ends",
+  "admFormEndsDefault": "2 hours after the start",
+  "admFormPick": "Choose",
+  "admFormTimesRequired": "Choose the start and the registration deadline.",
+  "admFormTimesLocked": "The event has ended: its times can no longer change.",
+  "admFormRescheduleNote": "A new start time sends a push to everyone registered.",
+  "admRequests": "Requests",
+  "admNoCommunities": "No communities yet.",
+  "admConfirmedCommunity": "Confirmed",
+  "admPendingCommunity": "Waiting",
+  "admRejectedCommunity": "Rejected",
+  "admOwner": "Owner: {name} ({email})",
+  "@admOwner": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "admRequestedAt": "Requested {date}",
+  "@admRequestedAt": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "admCommunityCounts": "{followers} followers · {events} events · {open} open",
+  "@admCommunityCounts": {
+    "placeholders": {
+      "followers": {
+        "type": "int"
+      },
+      "events": {
+        "type": "int"
+      },
+      "open": {
+        "type": "int"
+      }
+    }
+  },
+  "admRejectReason": "Reason: {reason}",
+  "@admRejectReason": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "admApprove": "Approve",
+  "admReject": "Reject",
+  "admApprovedDone": "Approved. The owner gets a push.",
+  "admRejectedDone": "Rejected. The student sees the reason in the app.",
+  "admRejectTitle": "Reject the request?",
+  "admRejectHint": "Reason for the student (optional)",
+  "admNewCommunity": "New community",
+  "admEditCommunity": "Edit community",
+  "admCommunityName": "Name",
+  "admOwnerEmail": "Owner's email",
+  "admOwnerEmailHint": "This account publishes the community's events",
+  "admConfirmedSwitch": "Confirmed by the Student Union",
+  "admConfirmedSwitchHint": "Only a confirmed community can publish events",
+  "admCommunityCreated": "Community created.",
+  "admSearchStudents": "Name or email",
+  "admNoStudents": "Nobody found",
+  "admNoStudentsHint": "Try part of the name or the email.",
+  "admStudentCounts": "Follows {subs} · registrations {regs} · phones {devices} · owns {owned}",
+  "@admStudentCounts": {
+    "placeholders": {
+      "subs": {
+        "type": "int"
+      },
+      "regs": {
+        "type": "int"
+      },
+      "devices": {
+        "type": "int"
+      },
+      "owned": {
+        "type": "int"
+      }
+    }
+  },
+  "admModeratorRole": "Student Union moderator",
+  "admRoleGranted": "Moderator role granted.",
+  "admRoleRemoved": "Moderator role removed.",
+  "admUnlock": "Unlock account",
+  "admUnlocked": "Account unlocked.",
+  "admNoAnalytics": "No numbers yet",
+  "admNoAnalyticsHint": "Attendance and ratings appear once an event has started.",
+  "admByCommunity": "By community",
+  "admByEvent": "By event",
+  "admEventsHeld": "{finished, plural, other{Events held · {finished} ended}}",
+  "@admEventsHeld": {
+    "placeholders": {
+      "finished": {
+        "type": "int"
+      }
+    }
+  },
+  "admAttendance": "Attendance",
+  "admNoShow": "No-show",
+  "admAttendedOf": "{attended} of {registered} came",
+  "@admAttendedOf": {
+    "placeholders": {
+      "attended": {
+        "type": "int"
+      },
+      "registered": {
+        "type": "int"
+      }
+    }
+  },
+  "admNoPushes": "No pushes yet",
+  "admNoPushesHint": "Publishing, moving or cancelling an event sends pushes.",
+  "admKindPublished": "New event",
+  "admKindPromoted": "Place from waiting list",
+  "admKindCancelled": "Cancelled",
+  "admKindRescheduled": "Moved",
+  "admKindApproved": "Community approved",
+  "admNotSent": "{devices, plural, =0{Not delivered: no phone with pushes} other{Not delivered yet}}",
+  "@admNotSent": {
+    "placeholders": {
+      "devices": {
+        "type": "int"
+      }
+    }
+  },
+  "admSentAt": "Delivered {date}",
+  "@admSentAt": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "admCheckInTitle": "Check-in at the door",
+  "admCheckManual": "No camera? Type the 6-character code from the ticket",
+  "admCheckCodeHint": "e.g. K7Q2XM",
+  "admCheckButton": "Check",
+  "admCheckIdle": "Point the camera at the QR ticket",
+  "admCheckIdleDetail": "The student opens My events → Ticket.",
+  "admCheckWelcome": "Welcome! Let them in.",
+  "admCheckAlready": "Ticket already used",
+  "admCheckAlreadyDetail": "{name} came in at {time}.",
+  "@admCheckAlreadyDetail": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "admCheckInvalid": "Not a Qatys ticket",
+  "admCheckInvalidDetail": "The code is wrong or the QR was forged.",
+  "admCheckOtherEvent": "Ticket for another event",
+  "admCheckOtherEventDetail": "The ticket is genuine, but not for this event.",
+  "admCheckNotConfirmed": "No place",
+  "admCheckNotConfirmedDetail": "The student is on the waiting list or cancelled.",
+  "admCheckNotOpen": "Check-in is not open yet",
+  "admCheckOpensAt": "Opens {date}.",
+  "@admCheckOpensAt": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "admCheckClosed": "Check-in has closed",
+  "admTorch": "Torch",
+  "admCameraDenied": "Qatys has no access to the camera. Allow it in Settings, or type the code below.",
+  "admCameraError": "The camera cannot be started. Type the code below.",
+  "admErrNotAdmin": "This account is not a moderator and owns no community.",
+  "admErrModeratorOnly": "Only a Student Union moderator can do this.",
+  "admErrNotYourCommunity": "This event belongs to another community.",
+  "admErrNotConfirmedAdmin": "Only the owner of a confirmed community can publish.",
+  "admErrOwnRequest": "Your own request is reviewed by another moderator.",
+  "admErrNotPending": "This request has already been reviewed.",
+  "admErrNameTaken": "A community with this name already exists.",
+  "admErrStudentNotFound": "No account with this email.",
+  "admErrNotFound": "Not found. It may have been removed.",
+  "admErrEventCancelled": "The event is cancelled.",
+  "admErrEventStarted": "The event has already started: it cannot be cancelled.",
+  "admErrEventNotStarted": "The event has not started yet.",
+  "admErrEventFinished": "The event has already ended.",
+  "admErrLimitBelow": "Fewer places than confirmed students: nobody may lose a place.",
+  "admErrDeadlinePast": "The registration deadline is in the past.",
+  "admErrDeadlineAfterStart": "Registration must close before the event starts.",
+  "admErrStartPast": "The new start time is in the past.",
+  "admErrEndBeforeStart": "The end must be after the start.",
+  "admErrOwnRole": "You cannot remove your own moderator role.",
+  "admErrPosterTooLarge": "The picture is over 2 MB.",
+  "admErrPosterType": "Use a JPEG, PNG or WebP picture.",
+  "admErrTooMany": "Too many attempts. Wait a minute.",
+  "admErrInvalid": "Check the fields: something does not fit.",
+  "admErrCode": "The server refused: {code}",
+  "@admErrCode": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  }
 }

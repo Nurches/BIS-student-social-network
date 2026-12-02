@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:convert';
+import 'dart:typed_data';
 
 import 'package:http/http.dart' as http;
 
@@ -74,13 +75,35 @@ class ApiClient {
   Future<ApiResponse> delete(String path, {Object? body}) =>
       _send('DELETE', path, body: body);
 
+  /// Admin panel: only the fields in [body] change on the server.
+  Future<ApiResponse> patch(String path, {Object? body}) =>
+      _send('PATCH', path, body: body);
+
+  /// A raw body that is not JSON, e.g. a poster image (`image/jpeg`).
+  Future<ApiResponse> putBytes(
+    String path, {
+    required Uint8List bytes,
+    required String contentType,
+    Duration? timeout,
+  }) => _send(
+    'PUT',
+    path,
+    bytes: bytes,
+    contentType: contentType,
+    timeout: timeout,
+  );
+
   Future<ApiResponse> _send(
     String method,
     String path, {
     Map<String, String>? query,
     Object? body,
+    Uint8List? bytes,
+    String? contentType,
+    Duration? timeout,
     bool authenticated = true,
   }) async {
+    final limit = timeout ?? this.timeout;
     final uri = Uri.parse(
       '$_baseUrl$path',
     ).replace(queryParameters: query?.isEmpty ?? true ? null : query);
@@ -94,12 +117,15 @@ class ApiClient {
     if (body != null) {
       request.headers['Content-Type'] = 'application/json';
       request.body = jsonEncode(body);
+    } else if (bytes != null) {
+      request.headers['Content-Type'] = contentType!;
+      request.bodyBytes = bytes;
     }
 
     final http.Response response;
     try {
-      final streamed = await _http.send(request).timeout(timeout);
-      response = await http.Response.fromStream(streamed).timeout(timeout);
+      final streamed = await _http.send(request).timeout(limit);
+      response = await http.Response.fromStream(streamed).timeout(limit);
     } on TimeoutException {
       throw const NetworkException('The server did not answer in time');
     } on http.ClientException catch (e) {

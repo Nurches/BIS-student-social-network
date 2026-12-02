@@ -1015,4 +1015,687 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get turnOn => 'Включить';
+
+  @override
+  String get adminPanel => 'Админ-панель';
+
+  @override
+  String get admRoleModerator => 'Модератор Студсовета: все сообщества';
+
+  @override
+  String get admRoleOwner => 'Организатор ваших сообществ';
+
+  @override
+  String get admTabOverview => 'Обзор';
+
+  @override
+  String get admTabEvents => 'События';
+
+  @override
+  String get admTabCommunities => 'Сообщества';
+
+  @override
+  String get admTabStudents => 'Студенты';
+
+  @override
+  String get admTabAnalytics => 'Аналитика';
+
+  @override
+  String get admScanTickets => 'Сканировать билеты';
+
+  @override
+  String get admNoCheckInNow =>
+      'Сейчас нет события с открытым входом. Вход открывается за 3 часа до начала.';
+
+  @override
+  String get admChooseEvent => 'Какое событие?';
+
+  @override
+  String admPendingRequests(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count заявки ждут решения',
+      many: '$count заявок на сообщества ждут решения',
+      few: '$count заявки на сообщества ждут решения',
+      one: '$count заявка на сообщество ждёт решения',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get admNewEvent => 'Новое событие';
+
+  @override
+  String get admEditEvent => 'Изменить событие';
+
+  @override
+  String get admOpenEvents => 'Регистрация открыта';
+
+  @override
+  String get admPublishedEvents => 'Опубликовано событий';
+
+  @override
+  String get admCancelledEvents => 'Отменено событий';
+
+  @override
+  String get admCommunities => 'Сообщества';
+
+  @override
+  String get admSubscribers => 'Подписчики';
+
+  @override
+  String get admConfirmed => 'Подтверждено';
+
+  @override
+  String get admWaiting => 'Лист ожидания';
+
+  @override
+  String get admWaitingList => 'Лист ожидания (по очереди)';
+
+  @override
+  String get admAttended => 'Пришли (отмечены)';
+
+  @override
+  String get admPushesSent => 'Доставлено пушей';
+
+  @override
+  String get admStudents => 'Студенты';
+
+  @override
+  String get admDevices => 'Телефоны с пушами';
+
+  @override
+  String get admPushLog => 'Журнал пушей';
+
+  @override
+  String admPushLogHint(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ещё не доставлено',
+      many: '$count ещё не доставлено',
+      few: '$count ещё не доставлены',
+      one: '$count ещё не доставлен',
+      zero: 'Все пуши доставлены',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get admPushTest => 'Отправить тестовый пуш';
+
+  @override
+  String get admPushTestHint => 'На все телефоны, где вы вошли в аккаунт';
+
+  @override
+  String admPushTestResult(int sent, int devices) {
+    return 'Тестовый пуш: принят на $sent из $devices телефонов.';
+  }
+
+  @override
+  String get admPushTestOff => 'Пуши на этом сервере не настроены (FCM).';
+
+  @override
+  String admUpdatedAt(String time) {
+    return 'Обновлено в $time. Потяните вниз, чтобы обновить.';
+  }
+
+  @override
+  String get admStateOpen => 'Регистрация';
+
+  @override
+  String get admStateClosed => 'Регистрация закрыта';
+
+  @override
+  String get admStateLive => 'Идёт сейчас';
+
+  @override
+  String get admStateFinished => 'Завершено';
+
+  @override
+  String get admStateCancelled => 'Отменено';
+
+  @override
+  String get admStateDraft => 'Черновик';
+
+  @override
+  String get admFilterAll => 'Все';
+
+  @override
+  String get admFilterUpcoming => 'Предстоящие';
+
+  @override
+  String get admNoEvents => 'Здесь нет событий';
+
+  @override
+  String get admNoEventsHint => 'Здесь появятся события ваших сообществ.';
+
+  @override
+  String get admNoEventsPublish =>
+      'Нажмите «Новое событие», чтобы опубликовать: все подписчики получат пуш.';
+
+  @override
+  String get admRating => 'Оценка';
+
+  @override
+  String admRatingsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count оценки',
+      many: '$count оценок',
+      few: '$count оценки',
+      one: '$count оценка',
+      zero: 'нет оценок',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get admEvent => 'Событие';
+
+  @override
+  String admMovedFrom(String date) {
+    return 'Перенесено с $date';
+  }
+
+  @override
+  String admDeadlineAt(String date) {
+    return 'Регистрация до $date';
+  }
+
+  @override
+  String get admEdit => 'Изменить';
+
+  @override
+  String get admPosterAdd => 'Добавить постер';
+
+  @override
+  String get admPosterReplace => 'Заменить постер';
+
+  @override
+  String get admPosterRemove => 'Удалить постер';
+
+  @override
+  String get admPosterSaved => 'Постер сохранён.';
+
+  @override
+  String get admPosterRemoved => 'Постер удалён.';
+
+  @override
+  String get admNotifyAgain => 'Уведомить ещё раз';
+
+  @override
+  String admNotifyResult(int count, int queued) {
+    return 'Новых подписчиков уведомлено: $count; отправлено повторно: $queued.';
+  }
+
+  @override
+  String get admFinishNow => 'Завершить сейчас';
+
+  @override
+  String get admFinishTitle => 'Завершить событие сейчас?';
+
+  @override
+  String get admFinishMessage =>
+      'Событие закончится сразу, и участники смогут его оценить. Вход будет открыт ещё 2 часа.';
+
+  @override
+  String get admFinished => 'Событие завершено. Оценки открыты.';
+
+  @override
+  String get admCancelEvent => 'Отменить событие';
+
+  @override
+  String get admCancelEventTitle => 'Отменить это событие?';
+
+  @override
+  String admCancelEventMessage(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count записанных студента получат пуш. Это нельзя отменить.',
+      many: '$count записанных студентов получат пуш. Это нельзя отменить.',
+      few: '$count записанных студента получат пуш. Это нельзя отменить.',
+      one: '$count записанный студент получит пуш. Это нельзя отменить.',
+      zero: 'Пока никто не записан. Это нельзя отменить.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String admCancelledNotified(int count) {
+    return 'Событие отменено. Уведомлено: $count.';
+  }
+
+  @override
+  String get admCancel => 'Отмена';
+
+  @override
+  String get admParticipants => 'Участники';
+
+  @override
+  String get admNoParticipants => 'Пока никто не записался.';
+
+  @override
+  String admCancelledRegistrations(int count) {
+    return 'Отменённые записи ($count)';
+  }
+
+  @override
+  String admCheckedInAt(String time) {
+    return 'Вошёл в $time';
+  }
+
+  @override
+  String get admFeedback => 'Отзывы';
+
+  @override
+  String get admComments => 'Комментарии (анонимно)';
+
+  @override
+  String get admSaved => 'Сохранено.';
+
+  @override
+  String get admPublished => 'Опубликовано. Подписчики получают уведомления.';
+
+  @override
+  String admPromoted(int count) {
+    return 'Из листа ожидания переведено: $count.';
+  }
+
+  @override
+  String admRescheduledNotified(int count) {
+    return 'О новом времени уведомлено: $count.';
+  }
+
+  @override
+  String get admSave => 'Сохранить';
+
+  @override
+  String get admPublish => 'Опубликовать';
+
+  @override
+  String get admCreate => 'Создать';
+
+  @override
+  String get admCommunity => 'Сообщество';
+
+  @override
+  String get admFormTitle => 'Название';
+
+  @override
+  String get admFormDescription => 'Описание';
+
+  @override
+  String get admFormLocation => 'Место';
+
+  @override
+  String get admFormLimit => 'Мест';
+
+  @override
+  String get admFormLimitHint =>
+      'Больше мест — студенты переходят из листа ожидания.';
+
+  @override
+  String get admFormLimitInvalid => 'От 1 до 10000';
+
+  @override
+  String get admFormRequired => 'Обязательно';
+
+  @override
+  String get admFormStarts => 'Начало';
+
+  @override
+  String get admFormDeadline => 'Конец регистрации';
+
+  @override
+  String get admFormEnds => 'Окончание';
+
+  @override
+  String get admFormEndsDefault => 'Через 2 часа после начала';
+
+  @override
+  String get admFormPick => 'Выбрать';
+
+  @override
+  String get admFormTimesRequired => 'Выберите начало и конец регистрации.';
+
+  @override
+  String get admFormTimesLocked =>
+      'Событие закончилось: время больше нельзя менять.';
+
+  @override
+  String get admFormRescheduleNote =>
+      'Новое время начала отправит пуш всем записанным.';
+
+  @override
+  String get admRequests => 'Заявки';
+
+  @override
+  String get admNoCommunities => 'Сообществ пока нет.';
+
+  @override
+  String get admConfirmedCommunity => 'Подтверждено';
+
+  @override
+  String get admPendingCommunity => 'Ожидает';
+
+  @override
+  String get admRejectedCommunity => 'Отклонено';
+
+  @override
+  String admOwner(String name, String email) {
+    return 'Владелец: $name ($email)';
+  }
+
+  @override
+  String admRequestedAt(String date) {
+    return 'Заявка от $date';
+  }
+
+  @override
+  String admCommunityCounts(int followers, int events, int open) {
+    return 'Подписчиков: $followers · событий: $events · открыто: $open';
+  }
+
+  @override
+  String admRejectReason(String reason) {
+    return 'Причина: $reason';
+  }
+
+  @override
+  String get admApprove => 'Одобрить';
+
+  @override
+  String get admReject => 'Отклонить';
+
+  @override
+  String get admApprovedDone => 'Одобрено. Владелец получит пуш.';
+
+  @override
+  String get admRejectedDone =>
+      'Отклонено. Студент увидит причину в приложении.';
+
+  @override
+  String get admRejectTitle => 'Отклонить заявку?';
+
+  @override
+  String get admRejectHint => 'Причина для студента (необязательно)';
+
+  @override
+  String get admNewCommunity => 'Новое сообщество';
+
+  @override
+  String get admEditCommunity => 'Изменить сообщество';
+
+  @override
+  String get admCommunityName => 'Название';
+
+  @override
+  String get admOwnerEmail => 'Почта владельца';
+
+  @override
+  String get admOwnerEmailHint => 'Этот аккаунт публикует события сообщества';
+
+  @override
+  String get admConfirmedSwitch => 'Подтверждено Студсоветом';
+
+  @override
+  String get admConfirmedSwitchHint =>
+      'Публиковать события может только подтверждённое сообщество';
+
+  @override
+  String get admCommunityCreated => 'Сообщество создано.';
+
+  @override
+  String get admSearchStudents => 'Имя или почта';
+
+  @override
+  String get admNoStudents => 'Никого не нашлось';
+
+  @override
+  String get admNoStudentsHint => 'Попробуйте часть имени или почты.';
+
+  @override
+  String admStudentCounts(int subs, int regs, int devices, int owned) {
+    return 'Подписок $subs · записей $regs · телефонов $devices · сообществ $owned';
+  }
+
+  @override
+  String get admModeratorRole => 'Модератор Студсовета';
+
+  @override
+  String get admRoleGranted => 'Роль модератора выдана.';
+
+  @override
+  String get admRoleRemoved => 'Роль модератора снята.';
+
+  @override
+  String get admUnlock => 'Разблокировать';
+
+  @override
+  String get admUnlocked => 'Аккаунт разблокирован.';
+
+  @override
+  String get admNoAnalytics => 'Пока нет данных';
+
+  @override
+  String get admNoAnalyticsHint =>
+      'Посещаемость и оценки появятся, когда начнётся первое событие.';
+
+  @override
+  String get admByCommunity => 'По сообществам';
+
+  @override
+  String get admByEvent => 'По событиям';
+
+  @override
+  String admEventsHeld(int finished) {
+    String _temp0 = intl.Intl.pluralLogic(
+      finished,
+      locale: localeName,
+      other: 'Проведено событий · завершено $finished',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get admAttendance => 'Посещаемость';
+
+  @override
+  String get admNoShow => 'Не пришли';
+
+  @override
+  String admAttendedOf(int attended, int registered) {
+    return 'Пришли $attended из $registered';
+  }
+
+  @override
+  String get admNoPushes => 'Пушей пока нет';
+
+  @override
+  String get admNoPushesHint =>
+      'Пуши уходят при публикации, переносе или отмене события.';
+
+  @override
+  String get admKindPublished => 'Новое событие';
+
+  @override
+  String get admKindPromoted => 'Место из листа ожидания';
+
+  @override
+  String get admKindCancelled => 'Отмена';
+
+  @override
+  String get admKindRescheduled => 'Перенос';
+
+  @override
+  String get admKindApproved => 'Сообщество одобрено';
+
+  @override
+  String admNotSent(int devices) {
+    String _temp0 = intl.Intl.pluralLogic(
+      devices,
+      locale: localeName,
+      other: 'Ещё не доставлен',
+      zero: 'Не доставлен: нет телефона с пушами',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String admSentAt(String date) {
+    return 'Доставлен $date';
+  }
+
+  @override
+  String get admCheckInTitle => 'Вход на событие';
+
+  @override
+  String get admCheckManual => 'Нет камеры? Введите 6-значный код с билета';
+
+  @override
+  String get admCheckCodeHint => 'например K7Q2XM';
+
+  @override
+  String get admCheckButton => 'Проверить';
+
+  @override
+  String get admCheckIdle => 'Наведите камеру на QR-билет';
+
+  @override
+  String get admCheckIdleDetail => 'Студент открывает «Мои события» → «Билет».';
+
+  @override
+  String get admCheckWelcome => 'Добро пожаловать! Можно впускать.';
+
+  @override
+  String get admCheckAlready => 'Билет уже использован';
+
+  @override
+  String admCheckAlreadyDetail(String name, String time) {
+    return '$name уже вошёл(а) в $time.';
+  }
+
+  @override
+  String get admCheckInvalid => 'Это не билет Qatys';
+
+  @override
+  String get admCheckInvalidDetail => 'Неверный код или поддельный QR.';
+
+  @override
+  String get admCheckOtherEvent => 'Билет на другое событие';
+
+  @override
+  String get admCheckOtherEventDetail =>
+      'Билет настоящий, но не на это событие.';
+
+  @override
+  String get admCheckNotConfirmed => 'Нет места';
+
+  @override
+  String get admCheckNotConfirmedDetail =>
+      'Студент в листе ожидания или отменил запись.';
+
+  @override
+  String get admCheckNotOpen => 'Вход ещё не открыт';
+
+  @override
+  String admCheckOpensAt(String date) {
+    return 'Откроется $date.';
+  }
+
+  @override
+  String get admCheckClosed => 'Вход уже закрыт';
+
+  @override
+  String get admTorch => 'Фонарик';
+
+  @override
+  String get admCameraDenied =>
+      'У Qatys нет доступа к камере. Разрешите его в Настройках или введите код ниже.';
+
+  @override
+  String get admCameraError => 'Камеру не удалось запустить. Введите код ниже.';
+
+  @override
+  String get admErrNotAdmin =>
+      'Этот аккаунт не модератор и не владеет сообществами.';
+
+  @override
+  String get admErrModeratorOnly => 'Это может только модератор Студсовета.';
+
+  @override
+  String get admErrNotYourCommunity => 'Это событие другого сообщества.';
+
+  @override
+  String get admErrNotConfirmedAdmin =>
+      'Публиковать может только владелец подтверждённого сообщества.';
+
+  @override
+  String get admErrOwnRequest =>
+      'Вашу собственную заявку рассматривает другой модератор.';
+
+  @override
+  String get admErrNotPending => 'Эта заявка уже рассмотрена.';
+
+  @override
+  String get admErrNameTaken => 'Сообщество с таким названием уже есть.';
+
+  @override
+  String get admErrStudentNotFound => 'Аккаунта с такой почтой нет.';
+
+  @override
+  String get admErrNotFound => 'Не найдено. Возможно, уже удалено.';
+
+  @override
+  String get admErrEventCancelled => 'Событие отменено.';
+
+  @override
+  String get admErrEventStarted => 'Событие уже началось: его нельзя отменить.';
+
+  @override
+  String get admErrEventNotStarted => 'Событие ещё не началось.';
+
+  @override
+  String get admErrEventFinished => 'Событие уже закончилось.';
+
+  @override
+  String get admErrLimitBelow =>
+      'Мест меньше, чем подтверждённых студентов: никто не должен потерять место.';
+
+  @override
+  String get admErrDeadlinePast => 'Конец регистрации уже в прошлом.';
+
+  @override
+  String get admErrDeadlineAfterStart =>
+      'Регистрация должна закончиться до начала события.';
+
+  @override
+  String get admErrStartPast => 'Новое время начала уже прошло.';
+
+  @override
+  String get admErrEndBeforeStart => 'Окончание должно быть позже начала.';
+
+  @override
+  String get admErrOwnRole => 'Нельзя снять роль модератора с себя.';
+
+  @override
+  String get admErrPosterTooLarge => 'Картинка больше 2 МБ.';
+
+  @override
+  String get admErrPosterType => 'Подойдёт картинка JPEG, PNG или WebP.';
+
+  @override
+  String get admErrTooMany => 'Слишком много попыток. Подождите минуту.';
+
+  @override
+  String get admErrInvalid => 'Проверьте поля: что-то заполнено неверно.';
+
+  @override
+  String admErrCode(String code) {
+    return 'Сервер отказал: $code';
+  }
 }

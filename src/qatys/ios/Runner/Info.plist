@@ -7,6 +7,12 @@
 	<array>
 		<string>remote-notification</string>
 	</array>
+	<!-- Admin panel in the app: the organiser scans tickets at the door and
+	     picks a poster from the photo library (mobile_scanner, image_picker). -->
+	<key>NSCameraUsageDescription</key>
+	<string>Qatys uses the camera to scan participants' QR tickets at the door.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>Qatys opens your photos so you can choose an event poster.</string>
 	<key>CADisableMinimumFrameDurationOnPhone</key>
 	<true/>
 	<key>CFBundleLocalizations</key>

@@ -1665,6 +1665,1140 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Turn on'**
   String get turnOn;
+
+  /// No description provided for @adminPanel.
+  ///
+  /// In en, this message translates to:
+  /// **'Admin panel'**
+  String get adminPanel;
+
+  /// No description provided for @admRoleModerator.
+  ///
+  /// In en, this message translates to:
+  /// **'Student Union moderator: all communities'**
+  String get admRoleModerator;
+
+  /// No description provided for @admRoleOwner.
+  ///
+  /// In en, this message translates to:
+  /// **'Organiser of your communities'**
+  String get admRoleOwner;
+
+  /// No description provided for @admTabOverview.
+  ///
+  /// In en, this message translates to:
+  /// **'Overview'**
+  String get admTabOverview;
+
+  /// No description provided for @admTabEvents.
+  ///
+  /// In en, this message translates to:
+  /// **'Events'**
+  String get admTabEvents;
+
+  /// No description provided for @admTabCommunities.
+  ///
+  /// In en, this message translates to:
+  /// **'Communities'**
+  String get admTabCommunities;
+
+  /// No description provided for @admTabStudents.
+  ///
+  /// In en, this message translates to:
+  /// **'Students'**
+  String get admTabStudents;
+
+  /// No description provided for @admTabAnalytics.
+  ///
+  /// In en, this message translates to:
+  /// **'Analytics'**
+  String get admTabAnalytics;
+
+  /// No description provided for @admScanTickets.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan tickets'**
+  String get admScanTickets;
+
+  /// No description provided for @admNoCheckInNow.
+  ///
+  /// In en, this message translates to:
+  /// **'No event has check-in open now. It opens 3 hours before the start.'**
+  String get admNoCheckInNow;
+
+  /// No description provided for @admChooseEvent.
+  ///
+  /// In en, this message translates to:
+  /// **'Which event?'**
+  String get admChooseEvent;
+
+  /// No description provided for @admPendingRequests.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 community request is waiting} other{{count} community requests are waiting}}'**
+  String admPendingRequests(int count);
+
+  /// No description provided for @admNewEvent.
+  ///
+  /// In en, this message translates to:
+  /// **'New event'**
+  String get admNewEvent;
+
+  /// No description provided for @admEditEvent.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit event'**
+  String get admEditEvent;
+
+  /// No description provided for @admOpenEvents.
+  ///
+  /// In en, this message translates to:
+  /// **'Registration open'**
+  String get admOpenEvents;
+
+  /// No description provided for @admPublishedEvents.
+  ///
+  /// In en, this message translates to:
+  /// **'Published events'**
+  String get admPublishedEvents;
+
+  /// No description provided for @admCancelledEvents.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled events'**
+  String get admCancelledEvents;
+
+  /// No description provided for @admCommunities.
+  ///
+  /// In en, this message translates to:
+  /// **'Communities'**
+  String get admCommunities;
+
+  /// No description provided for @admSubscribers.
+  ///
+  /// In en, this message translates to:
+  /// **'Followers'**
+  String get admSubscribers;
+
+  /// No description provided for @admConfirmed.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirmed'**
+  String get admConfirmed;
+
+  /// No description provided for @admWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting list'**
+  String get admWaiting;
+
+  /// No description provided for @admWaitingList.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting list (in queue order)'**
+  String get admWaitingList;
+
+  /// No description provided for @admAttended.
+  ///
+  /// In en, this message translates to:
+  /// **'Came (checked in)'**
+  String get admAttended;
+
+  /// No description provided for @admPushesSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Pushes delivered'**
+  String get admPushesSent;
+
+  /// No description provided for @admStudents.
+  ///
+  /// In en, this message translates to:
+  /// **'Students'**
+  String get admStudents;
+
+  /// No description provided for @admDevices.
+  ///
+  /// In en, this message translates to:
+  /// **'Phones with pushes'**
+  String get admDevices;
+
+  /// No description provided for @admPushLog.
+  ///
+  /// In en, this message translates to:
+  /// **'Push log'**
+  String get admPushLog;
+
+  /// No description provided for @admPushLogHint.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Every push was delivered} =1{1 not delivered yet} other{{count} not delivered yet}}'**
+  String admPushLogHint(int count);
+
+  /// No description provided for @admPushTest.
+  ///
+  /// In en, this message translates to:
+  /// **'Send a test push'**
+  String get admPushTest;
+
+  /// No description provided for @admPushTestHint.
+  ///
+  /// In en, this message translates to:
+  /// **'To every phone signed in to your account'**
+  String get admPushTestHint;
+
+  /// No description provided for @admPushTestResult.
+  ///
+  /// In en, this message translates to:
+  /// **'Test push: {sent} of {devices} phones accepted it.'**
+  String admPushTestResult(int sent, int devices);
+
+  /// No description provided for @admPushTestOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Pushes are not set up on this server (FCM).'**
+  String get admPushTestOff;
+
+  /// No description provided for @admUpdatedAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Updated at {time}. Pull down to refresh.'**
+  String admUpdatedAt(String time);
+
+  /// No description provided for @admStateOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Registration open'**
+  String get admStateOpen;
+
+  /// No description provided for @admStateClosed.
+  ///
+  /// In en, this message translates to:
+  /// **'Registration closed'**
+  String get admStateClosed;
+
+  /// No description provided for @admStateLive.
+  ///
+  /// In en, this message translates to:
+  /// **'Live now'**
+  String get admStateLive;
+
+  /// No description provided for @admStateFinished.
+  ///
+  /// In en, this message translates to:
+  /// **'Finished'**
+  String get admStateFinished;
+
+  /// No description provided for @admStateCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled'**
+  String get admStateCancelled;
+
+  /// No description provided for @admStateDraft.
+  ///
+  /// In en, this message translates to:
+  /// **'Draft'**
+  String get admStateDraft;
+
+  /// No description provided for @admFilterAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get admFilterAll;
+
+  /// No description provided for @admFilterUpcoming.
+  ///
+  /// In en, this message translates to:
+  /// **'Upcoming'**
+  String get admFilterUpcoming;
+
+  /// No description provided for @admNoEvents.
+  ///
+  /// In en, this message translates to:
+  /// **'No events here'**
+  String get admNoEvents;
+
+  /// No description provided for @admNoEventsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Events of your communities will appear here.'**
+  String get admNoEventsHint;
+
+  /// No description provided for @admNoEventsPublish.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap “New event” to publish one: every follower gets a push.'**
+  String get admNoEventsPublish;
+
+  /// No description provided for @admRating.
+  ///
+  /// In en, this message translates to:
+  /// **'Rating'**
+  String get admRating;
+
+  /// No description provided for @admRatingsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{no ratings} =1{1 rating} other{{count} ratings}}'**
+  String admRatingsCount(int count);
+
+  /// No description provided for @admEvent.
+  ///
+  /// In en, this message translates to:
+  /// **'Event'**
+  String get admEvent;
+
+  /// No description provided for @admMovedFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'Moved from {date}'**
+  String admMovedFrom(String date);
+
+  /// No description provided for @admDeadlineAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Registration until {date}'**
+  String admDeadlineAt(String date);
+
+  /// No description provided for @admEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get admEdit;
+
+  /// No description provided for @admPosterAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add poster'**
+  String get admPosterAdd;
+
+  /// No description provided for @admPosterReplace.
+  ///
+  /// In en, this message translates to:
+  /// **'Replace poster'**
+  String get admPosterReplace;
+
+  /// No description provided for @admPosterRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove poster'**
+  String get admPosterRemove;
+
+  /// No description provided for @admPosterSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Poster saved.'**
+  String get admPosterSaved;
+
+  /// No description provided for @admPosterRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'Poster removed.'**
+  String get admPosterRemoved;
+
+  /// No description provided for @admNotifyAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Notify again'**
+  String get admNotifyAgain;
+
+  /// No description provided for @admNotifyResult.
+  ///
+  /// In en, this message translates to:
+  /// **'New followers notified: {count}; resent: {queued}.'**
+  String admNotifyResult(int count, int queued);
+
+  /// No description provided for @admFinishNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish now'**
+  String get admFinishNow;
+
+  /// No description provided for @admFinishTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish the event now?'**
+  String get admFinishTitle;
+
+  /// No description provided for @admFinishMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'The event ends at once and participants can rate it. Check-in stays open for 2 more hours.'**
+  String get admFinishMessage;
+
+  /// No description provided for @admFinished.
+  ///
+  /// In en, this message translates to:
+  /// **'The event is finished. Ratings are open.'**
+  String get admFinished;
+
+  /// No description provided for @admCancelEvent.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel event'**
+  String get admCancelEvent;
+
+  /// No description provided for @admCancelEventTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel this event?'**
+  String get admCancelEventTitle;
+
+  /// No description provided for @admCancelEventMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Nobody is registered yet. This cannot be undone.} =1{1 registered student gets a push. This cannot be undone.} other{{count} registered students get a push. This cannot be undone.}}'**
+  String admCancelEventMessage(int count);
+
+  /// No description provided for @admCancelledNotified.
+  ///
+  /// In en, this message translates to:
+  /// **'Event cancelled. Notified: {count}.'**
+  String admCancelledNotified(int count);
+
+  /// No description provided for @admCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get admCancel;
+
+  /// No description provided for @admParticipants.
+  ///
+  /// In en, this message translates to:
+  /// **'Participants'**
+  String get admParticipants;
+
+  /// No description provided for @admNoParticipants.
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody has registered yet.'**
+  String get admNoParticipants;
+
+  /// No description provided for @admCancelledRegistrations.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled registrations ({count})'**
+  String admCancelledRegistrations(int count);
+
+  /// No description provided for @admCheckedInAt.
+  ///
+  /// In en, this message translates to:
+  /// **'In at {time}'**
+  String admCheckedInAt(String time);
+
+  /// No description provided for @admFeedback.
+  ///
+  /// In en, this message translates to:
+  /// **'Feedback'**
+  String get admFeedback;
+
+  /// No description provided for @admComments.
+  ///
+  /// In en, this message translates to:
+  /// **'Comments (anonymous)'**
+  String get admComments;
+
+  /// No description provided for @admSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved.'**
+  String get admSaved;
+
+  /// No description provided for @admPublished.
+  ///
+  /// In en, this message translates to:
+  /// **'Published. Followers are being notified.'**
+  String get admPublished;
+
+  /// No description provided for @admPromoted.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} moved up from the waiting list.'**
+  String admPromoted(int count);
+
+  /// No description provided for @admRescheduledNotified.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} told about the new time.'**
+  String admRescheduledNotified(int count);
+
+  /// No description provided for @admSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get admSave;
+
+  /// No description provided for @admPublish.
+  ///
+  /// In en, this message translates to:
+  /// **'Publish'**
+  String get admPublish;
+
+  /// No description provided for @admCreate.
+  ///
+  /// In en, this message translates to:
+  /// **'Create'**
+  String get admCreate;
+
+  /// No description provided for @admCommunity.
+  ///
+  /// In en, this message translates to:
+  /// **'Community'**
+  String get admCommunity;
+
+  /// No description provided for @admFormTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Title'**
+  String get admFormTitle;
+
+  /// No description provided for @admFormDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Description'**
+  String get admFormDescription;
+
+  /// No description provided for @admFormLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Place'**
+  String get admFormLocation;
+
+  /// No description provided for @admFormLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'Places'**
+  String get admFormLimit;
+
+  /// No description provided for @admFormLimitHint.
+  ///
+  /// In en, this message translates to:
+  /// **'More places move students up from the waiting list.'**
+  String get admFormLimitHint;
+
+  /// No description provided for @admFormLimitInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'From 1 to 10000'**
+  String get admFormLimitInvalid;
+
+  /// No description provided for @admFormRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Required'**
+  String get admFormRequired;
+
+  /// No description provided for @admFormStarts.
+  ///
+  /// In en, this message translates to:
+  /// **'Starts'**
+  String get admFormStarts;
+
+  /// No description provided for @admFormDeadline.
+  ///
+  /// In en, this message translates to:
+  /// **'Registration deadline'**
+  String get admFormDeadline;
+
+  /// No description provided for @admFormEnds.
+  ///
+  /// In en, this message translates to:
+  /// **'Ends'**
+  String get admFormEnds;
+
+  /// No description provided for @admFormEndsDefault.
+  ///
+  /// In en, this message translates to:
+  /// **'2 hours after the start'**
+  String get admFormEndsDefault;
+
+  /// No description provided for @admFormPick.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose'**
+  String get admFormPick;
+
+  /// No description provided for @admFormTimesRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the start and the registration deadline.'**
+  String get admFormTimesRequired;
+
+  /// No description provided for @admFormTimesLocked.
+  ///
+  /// In en, this message translates to:
+  /// **'The event has ended: its times can no longer change.'**
+  String get admFormTimesLocked;
+
+  /// No description provided for @admFormRescheduleNote.
+  ///
+  /// In en, this message translates to:
+  /// **'A new start time sends a push to everyone registered.'**
+  String get admFormRescheduleNote;
+
+  /// No description provided for @admRequests.
+  ///
+  /// In en, this message translates to:
+  /// **'Requests'**
+  String get admRequests;
+
+  /// No description provided for @admNoCommunities.
+  ///
+  /// In en, this message translates to:
+  /// **'No communities yet.'**
+  String get admNoCommunities;
+
+  /// No description provided for @admConfirmedCommunity.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirmed'**
+  String get admConfirmedCommunity;
+
+  /// No description provided for @admPendingCommunity.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting'**
+  String get admPendingCommunity;
+
+  /// No description provided for @admRejectedCommunity.
+  ///
+  /// In en, this message translates to:
+  /// **'Rejected'**
+  String get admRejectedCommunity;
+
+  /// No description provided for @admOwner.
+  ///
+  /// In en, this message translates to:
+  /// **'Owner: {name} ({email})'**
+  String admOwner(String name, String email);
+
+  /// No description provided for @admRequestedAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Requested {date}'**
+  String admRequestedAt(String date);
+
+  /// No description provided for @admCommunityCounts.
+  ///
+  /// In en, this message translates to:
+  /// **'{followers} followers · {events} events · {open} open'**
+  String admCommunityCounts(int followers, int events, int open);
+
+  /// No description provided for @admRejectReason.
+  ///
+  /// In en, this message translates to:
+  /// **'Reason: {reason}'**
+  String admRejectReason(String reason);
+
+  /// No description provided for @admApprove.
+  ///
+  /// In en, this message translates to:
+  /// **'Approve'**
+  String get admApprove;
+
+  /// No description provided for @admReject.
+  ///
+  /// In en, this message translates to:
+  /// **'Reject'**
+  String get admReject;
+
+  /// No description provided for @admApprovedDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Approved. The owner gets a push.'**
+  String get admApprovedDone;
+
+  /// No description provided for @admRejectedDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Rejected. The student sees the reason in the app.'**
+  String get admRejectedDone;
+
+  /// No description provided for @admRejectTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reject the request?'**
+  String get admRejectTitle;
+
+  /// No description provided for @admRejectHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Reason for the student (optional)'**
+  String get admRejectHint;
+
+  /// No description provided for @admNewCommunity.
+  ///
+  /// In en, this message translates to:
+  /// **'New community'**
+  String get admNewCommunity;
+
+  /// No description provided for @admEditCommunity.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit community'**
+  String get admEditCommunity;
+
+  /// No description provided for @admCommunityName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get admCommunityName;
+
+  /// No description provided for @admOwnerEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Owner\'s email'**
+  String get admOwnerEmail;
+
+  /// No description provided for @admOwnerEmailHint.
+  ///
+  /// In en, this message translates to:
+  /// **'This account publishes the community\'s events'**
+  String get admOwnerEmailHint;
+
+  /// No description provided for @admConfirmedSwitch.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirmed by the Student Union'**
+  String get admConfirmedSwitch;
+
+  /// No description provided for @admConfirmedSwitchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Only a confirmed community can publish events'**
+  String get admConfirmedSwitchHint;
+
+  /// No description provided for @admCommunityCreated.
+  ///
+  /// In en, this message translates to:
+  /// **'Community created.'**
+  String get admCommunityCreated;
+
+  /// No description provided for @admSearchStudents.
+  ///
+  /// In en, this message translates to:
+  /// **'Name or email'**
+  String get admSearchStudents;
+
+  /// No description provided for @admNoStudents.
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody found'**
+  String get admNoStudents;
+
+  /// No description provided for @admNoStudentsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Try part of the name or the email.'**
+  String get admNoStudentsHint;
+
+  /// No description provided for @admStudentCounts.
+  ///
+  /// In en, this message translates to:
+  /// **'Follows {subs} · registrations {regs} · phones {devices} · owns {owned}'**
+  String admStudentCounts(int subs, int regs, int devices, int owned);
+
+  /// No description provided for @admModeratorRole.
+  ///
+  /// In en, this message translates to:
+  /// **'Student Union moderator'**
+  String get admModeratorRole;
+
+  /// No description provided for @admRoleGranted.
+  ///
+  /// In en, this message translates to:
+  /// **'Moderator role granted.'**
+  String get admRoleGranted;
+
+  /// No description provided for @admRoleRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'Moderator role removed.'**
+  String get admRoleRemoved;
+
+  /// No description provided for @admUnlock.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock account'**
+  String get admUnlock;
+
+  /// No description provided for @admUnlocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Account unlocked.'**
+  String get admUnlocked;
+
+  /// No description provided for @admNoAnalytics.
+  ///
+  /// In en, this message translates to:
+  /// **'No numbers yet'**
+  String get admNoAnalytics;
+
+  /// No description provided for @admNoAnalyticsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Attendance and ratings appear once an event has started.'**
+  String get admNoAnalyticsHint;
+
+  /// No description provided for @admByCommunity.
+  ///
+  /// In en, this message translates to:
+  /// **'By community'**
+  String get admByCommunity;
+
+  /// No description provided for @admByEvent.
+  ///
+  /// In en, this message translates to:
+  /// **'By event'**
+  String get admByEvent;
+
+  /// No description provided for @admEventsHeld.
+  ///
+  /// In en, this message translates to:
+  /// **'{finished, plural, other{Events held · {finished} ended}}'**
+  String admEventsHeld(int finished);
+
+  /// No description provided for @admAttendance.
+  ///
+  /// In en, this message translates to:
+  /// **'Attendance'**
+  String get admAttendance;
+
+  /// No description provided for @admNoShow.
+  ///
+  /// In en, this message translates to:
+  /// **'No-show'**
+  String get admNoShow;
+
+  /// No description provided for @admAttendedOf.
+  ///
+  /// In en, this message translates to:
+  /// **'{attended} of {registered} came'**
+  String admAttendedOf(int attended, int registered);
+
+  /// No description provided for @admNoPushes.
+  ///
+  /// In en, this message translates to:
+  /// **'No pushes yet'**
+  String get admNoPushes;
+
+  /// No description provided for @admNoPushesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Publishing, moving or cancelling an event sends pushes.'**
+  String get admNoPushesHint;
+
+  /// No description provided for @admKindPublished.
+  ///
+  /// In en, this message translates to:
+  /// **'New event'**
+  String get admKindPublished;
+
+  /// No description provided for @admKindPromoted.
+  ///
+  /// In en, this message translates to:
+  /// **'Place from waiting list'**
+  String get admKindPromoted;
+
+  /// No description provided for @admKindCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled'**
+  String get admKindCancelled;
+
+  /// No description provided for @admKindRescheduled.
+  ///
+  /// In en, this message translates to:
+  /// **'Moved'**
+  String get admKindRescheduled;
+
+  /// No description provided for @admKindApproved.
+  ///
+  /// In en, this message translates to:
+  /// **'Community approved'**
+  String get admKindApproved;
+
+  /// No description provided for @admNotSent.
+  ///
+  /// In en, this message translates to:
+  /// **'{devices, plural, =0{Not delivered: no phone with pushes} other{Not delivered yet}}'**
+  String admNotSent(int devices);
+
+  /// No description provided for @admSentAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivered {date}'**
+  String admSentAt(String date);
+
+  /// No description provided for @admCheckInTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Check-in at the door'**
+  String get admCheckInTitle;
+
+  /// No description provided for @admCheckManual.
+  ///
+  /// In en, this message translates to:
+  /// **'No camera? Type the 6-character code from the ticket'**
+  String get admCheckManual;
+
+  /// No description provided for @admCheckCodeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. K7Q2XM'**
+  String get admCheckCodeHint;
+
+  /// No description provided for @admCheckButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Check'**
+  String get admCheckButton;
+
+  /// No description provided for @admCheckIdle.
+  ///
+  /// In en, this message translates to:
+  /// **'Point the camera at the QR ticket'**
+  String get admCheckIdle;
+
+  /// No description provided for @admCheckIdleDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'The student opens My events → Ticket.'**
+  String get admCheckIdleDetail;
+
+  /// No description provided for @admCheckWelcome.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome! Let them in.'**
+  String get admCheckWelcome;
+
+  /// No description provided for @admCheckAlready.
+  ///
+  /// In en, this message translates to:
+  /// **'Ticket already used'**
+  String get admCheckAlready;
+
+  /// No description provided for @admCheckAlreadyDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} came in at {time}.'**
+  String admCheckAlreadyDetail(String name, String time);
+
+  /// No description provided for @admCheckInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Not a Qatys ticket'**
+  String get admCheckInvalid;
+
+  /// No description provided for @admCheckInvalidDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'The code is wrong or the QR was forged.'**
+  String get admCheckInvalidDetail;
+
+  /// No description provided for @admCheckOtherEvent.
+  ///
+  /// In en, this message translates to:
+  /// **'Ticket for another event'**
+  String get admCheckOtherEvent;
+
+  /// No description provided for @admCheckOtherEventDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'The ticket is genuine, but not for this event.'**
+  String get admCheckOtherEventDetail;
+
+  /// No description provided for @admCheckNotConfirmed.
+  ///
+  /// In en, this message translates to:
+  /// **'No place'**
+  String get admCheckNotConfirmed;
+
+  /// No description provided for @admCheckNotConfirmedDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'The student is on the waiting list or cancelled.'**
+  String get admCheckNotConfirmedDetail;
+
+  /// No description provided for @admCheckNotOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Check-in is not open yet'**
+  String get admCheckNotOpen;
+
+  /// No description provided for @admCheckOpensAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Opens {date}.'**
+  String admCheckOpensAt(String date);
+
+  /// No description provided for @admCheckClosed.
+  ///
+  /// In en, this message translates to:
+  /// **'Check-in has closed'**
+  String get admCheckClosed;
+
+  /// No description provided for @admTorch.
+  ///
+  /// In en, this message translates to:
+  /// **'Torch'**
+  String get admTorch;
+
+  /// No description provided for @admCameraDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'Qatys has no access to the camera. Allow it in Settings, or type the code below.'**
+  String get admCameraDenied;
+
+  /// No description provided for @admCameraError.
+  ///
+  /// In en, this message translates to:
+  /// **'The camera cannot be started. Type the code below.'**
+  String get admCameraError;
+
+  /// No description provided for @admErrNotAdmin.
+  ///
+  /// In en, this message translates to:
+  /// **'This account is not a moderator and owns no community.'**
+  String get admErrNotAdmin;
+
+  /// No description provided for @admErrModeratorOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Only a Student Union moderator can do this.'**
+  String get admErrModeratorOnly;
+
+  /// No description provided for @admErrNotYourCommunity.
+  ///
+  /// In en, this message translates to:
+  /// **'This event belongs to another community.'**
+  String get admErrNotYourCommunity;
+
+  /// No description provided for @admErrNotConfirmedAdmin.
+  ///
+  /// In en, this message translates to:
+  /// **'Only the owner of a confirmed community can publish.'**
+  String get admErrNotConfirmedAdmin;
+
+  /// No description provided for @admErrOwnRequest.
+  ///
+  /// In en, this message translates to:
+  /// **'Your own request is reviewed by another moderator.'**
+  String get admErrOwnRequest;
+
+  /// No description provided for @admErrNotPending.
+  ///
+  /// In en, this message translates to:
+  /// **'This request has already been reviewed.'**
+  String get admErrNotPending;
+
+  /// No description provided for @admErrNameTaken.
+  ///
+  /// In en, this message translates to:
+  /// **'A community with this name already exists.'**
+  String get admErrNameTaken;
+
+  /// No description provided for @admErrStudentNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No account with this email.'**
+  String get admErrStudentNotFound;
+
+  /// No description provided for @admErrNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'Not found. It may have been removed.'**
+  String get admErrNotFound;
+
+  /// No description provided for @admErrEventCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'The event is cancelled.'**
+  String get admErrEventCancelled;
+
+  /// No description provided for @admErrEventStarted.
+  ///
+  /// In en, this message translates to:
+  /// **'The event has already started: it cannot be cancelled.'**
+  String get admErrEventStarted;
+
+  /// No description provided for @admErrEventNotStarted.
+  ///
+  /// In en, this message translates to:
+  /// **'The event has not started yet.'**
+  String get admErrEventNotStarted;
+
+  /// No description provided for @admErrEventFinished.
+  ///
+  /// In en, this message translates to:
+  /// **'The event has already ended.'**
+  String get admErrEventFinished;
+
+  /// No description provided for @admErrLimitBelow.
+  ///
+  /// In en, this message translates to:
+  /// **'Fewer places than confirmed students: nobody may lose a place.'**
+  String get admErrLimitBelow;
+
+  /// No description provided for @admErrDeadlinePast.
+  ///
+  /// In en, this message translates to:
+  /// **'The registration deadline is in the past.'**
+  String get admErrDeadlinePast;
+
+  /// No description provided for @admErrDeadlineAfterStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Registration must close before the event starts.'**
+  String get admErrDeadlineAfterStart;
+
+  /// No description provided for @admErrStartPast.
+  ///
+  /// In en, this message translates to:
+  /// **'The new start time is in the past.'**
+  String get admErrStartPast;
+
+  /// No description provided for @admErrEndBeforeStart.
+  ///
+  /// In en, this message translates to:
+  /// **'The end must be after the start.'**
+  String get admErrEndBeforeStart;
+
+  /// No description provided for @admErrOwnRole.
+  ///
+  /// In en, this message translates to:
+  /// **'You cannot remove your own moderator role.'**
+  String get admErrOwnRole;
+
+  /// No description provided for @admErrPosterTooLarge.
+  ///
+  /// In en, this message translates to:
+  /// **'The picture is over 2 MB.'**
+  String get admErrPosterTooLarge;
+
+  /// No description provided for @admErrPosterType.
+  ///
+  /// In en, this message translates to:
+  /// **'Use a JPEG, PNG or WebP picture.'**
+  String get admErrPosterType;
+
+  /// No description provided for @admErrTooMany.
+  ///
+  /// In en, this message translates to:
+  /// **'Too many attempts. Wait a minute.'**
+  String get admErrTooMany;
+
+  /// No description provided for @admErrInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Check the fields: something does not fit.'**
+  String get admErrInvalid;
+
+  /// No description provided for @admErrCode.
+  ///
+  /// In en, this message translates to:
+  /// **'The server refused: {code}'**
+  String admErrCode(String code);
 }
 
 class _AppLocalizationsDelegate

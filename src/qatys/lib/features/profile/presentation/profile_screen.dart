@@ -3,6 +3,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/theme/app_theme.dart';
 import '../../../l10n/l10n.dart';
+import '../../admin/presentation/admin_home_screen.dart';
+import '../../admin/presentation/admin_providers.dart';
 import '../../auth/presentation/session_controller.dart';
 import '../../community/presentation/communities_controller.dart';
 import '../../event/domain/event.dart';
@@ -34,6 +36,8 @@ class ProfileScreen extends ConsumerWidget {
         .length;
 
     final t = context.l10n;
+    // Moderators and community owners manage everything from the phone.
+    final admin = ref.watch(adminMeProvider).value;
 
     Future<void> logout() =>
         ref.read(sessionControllerProvider.notifier).logout();
@@ -63,6 +67,32 @@ class ProfileScreen extends ConsumerWidget {
               _Stat(value: following, label: t.statFollowing),
             ],
           ),
+          if (admin != null) ...[
+            const SizedBox(height: 16),
+            Card(
+              child: ListTile(
+                key: const ValueKey('admin-panel-tile'),
+                leading: const Icon(
+                  Icons.admin_panel_settings,
+                  color: AppTheme.brand,
+                ),
+                title: Text(
+                  t.adminPanel,
+                  style: const TextStyle(fontWeight: FontWeight.w700),
+                ),
+                subtitle: Text(
+                  admin.isModerator ? t.admRoleModerator : t.admRoleOwner,
+                ),
+                trailing: const Icon(Icons.chevron_right),
+                onTap: () => Navigator.push(
+                  context,
+                  MaterialPageRoute<void>(
+                    builder: (_) => AdminHomeScreen(me: admin),
+                  ),
+                ),
+              ),
+            ),
+          ],
           const SizedBox(height: 16),
           Card(
             child: Column(
