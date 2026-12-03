@@ -145,10 +145,72 @@ FROM registration r
 JOIN event e ON e.event_id = r.event_id
 WHERE e.status = 'cancelled'
   AND r.status IN ('confirmed', 'waiting_list')
-  AND NOT EXISTS (
+      AND NOT EXISTS (
       SELECT 1
       FROM notification n
       WHERE n.student_id = r.student_id
         AND n.event_id = e.event_id
         AND n.kind = 'event_cancelled'
   );
+
+-- @check C14
+-- @title Check-in only on a confirmed registration of a published or cancelled event
+-- @requirement FR-06
+-- @sensitive false
+-- A row here was checked in from the waiting list, after a cancellation, or on a draft.
+SELECT r.registration_id, r.student_id, e.event_id, e.title,
+       e.status AS event_status, r.status AS registration_status, r.checked_in_at
+FROM registration r
+JOIN event e ON e.event_id = r.event_id
+WHERE (r.checked_in_at IS NOT NULL OR r.checked_in_by IS NOT NULL)
+  AND (
+        r.status <> 'confirmed'
+        OR e.status NOT IN ('published', 'cancelled')
+      );
+
+-- @check C15
+-- @title A rating is from a checked-in student and only after the event ends
+-- @requirement FR-07
+-- @sensitive false
+-- The end is ends_at, or the start plus two hours when ends_at is empty.
+SELECT f.feedback_id, f.event_id, e.title, f.student_id, f.created_at,
+       COALESCE(e.ends_at, e.starts_at + INTERVAL '2 hours') AS event_end,
+       r.checked_in_at
+FROM event_feedback f
+JOIN event e ON e.event_id = f.event_id
+LEFT JOIN registration r
+       ON r.event_id = f.event_id
+      AND r.student_id = f.student_id
+WHERE r.checked_in_at IS NULL
+   OR f.created_at < COALESCE(e.ends_at, e.starts_at + INTERVAL '2 hours');
+
+-- @check C16
+-- @title Ratings are 1 to 5 and one per student and event
+-- @requirement FR-07
+-- @sensitive false
+-- CHECK and UNIQUE already refuse these rows. This stays useful if a migration drops them.
+SELECT event_id, student_id, COUNT(*) AS copies, MIN(rating) AS min_rating, MAX(rating) AS max_rating
+FROM event_feedback
+GROUP BY event_id, student_id
+HAVING COUNT(*) > 1
+    OR MIN(rating) NOT BETWEEN 1 AND 5
+    OR MAX(rating) NOT BETWEEN 1 AND 5;
+
+-- @check C17
+-- @title Poster of a confirmed community, from its owner or a moderator, at most 2 MB
+-- @requirement FR-08
+-- @sensitive false
+-- Never reads the image. Compares the uploader with the owner and moderators now: after the owner changes, the old owner's poster fails on purpose.
+SELECT p.event_id, e.title, c.name AS community, c.status,
+       p.uploaded_by, c.owner_id, uploader.is_moderator,
+       p.size_bytes, octet_length(p.data) AS actual_bytes
+FROM event_poster p
+JOIN event e ON e.event_id = p.event_id
+JOIN community c ON c.community_id = e.community_id
+JOIN student uploader ON uploader.student_id = p.uploaded_by
+WHERE c.status <> 'confirmed'
+   OR (p.uploaded_by <> c.owner_id AND uploader.is_moderator IS NOT TRUE)
+   OR p.size_bytes <= 0
+   OR p.size_bytes > 2097152
+   OR octet_length(p.data) > 2097152
+   OR octet_length(p.data) <> p.size_bytes;

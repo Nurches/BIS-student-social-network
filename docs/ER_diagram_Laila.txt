@@ -1,7 +1,7 @@
 // Student Social Network — ER model (Data & Database, Taubay Laila)
 // HOW TO USE: open https://dbdiagram.io/d , paste this whole file into the left panel.
-// The diagram is drawn on the right; export it with Export -> PNG and attach the image
-// as Evidence for Lab 04.
+// The diagram is drawn on the right; export it with Export -> PNG and save it as
+// docs/ER_diagram.png.
 //
 // Design decisions recorded here:
 //  1. Registrations are a separate table with a unique (student_id, event_id) pair, so
@@ -10,6 +10,9 @@
 //     deleting it, so students who registered can still be notified.
 //  3. Notifications are stored, not only pushed, so a student who reinstalls the app
 //     still sees what was announced, and so we can measure delivery (analytics).
+//  4. Week 13: a check-in is two columns on registration, not a new table, because a
+//     student is checked in once. A rating is its own table (many students, one event).
+//     A poster is one-to-one with the event: event_id is the primary key.
 
 Table student {
   student_id     integer      [pk, increment]
@@ -18,19 +21,22 @@ Table student {
   password_hash  varchar(120) [not null, note: 'bcrypt, cost 12 — NFR-02']
   faculty        varchar(80)  [note: 'used to suggest relevant communities']
   enrolled_year  integer
-  is_moderator   boolean      [not null, default: false]
+  is_moderator   boolean      [not null, default: false, note: 'Student Union staff may check in and upload posters — FR-06, FR-08']
   failed_logins  integer      [not null, default: 0, note: 'NFR-02 lockout counter']
   locked_until   timestamp    [note: 'NFR-02: set 15 minutes ahead after 5 failures']
   created_at     timestamp    [not null]
 }
 
 Table community {
-  community_id   integer      [pk, increment]
-  name           varchar(120) [not null, unique]
-  description    text
-  owner_id       integer      [not null, note: 'community admin confirmed by the Student Union']
-  is_confirmed   boolean      [not null, default: false, note: 'BR-01: only confirmed communities publish']
-  created_at     timestamp    [not null]
+  community_id  integer      [pk, increment]
+  name          varchar(120) [not null, note: 'unique ignoring case, except rejected']
+  description   text
+  owner_id      integer      [not null, note: 'community admin confirmed by the Student Union']
+  status        varchar(20)  [not null, default: 'pending', note: 'pending | confirmed | rejected (v4)']
+  is_confirmed  boolean      [note: 'generated: status = confirmed (kept for old queries)']
+  reject_reason varchar(300) [note: 'shown to the student who asked']
+  reviewed_at   timestamp
+  created_at    timestamp    [not null]
 }
 
 Table subscription {
@@ -55,6 +61,9 @@ Table event {
   participant_limit     integer      [not null, note: 'compared with the count of confirmed registrations — FR-03']
   status                varchar(20)  [not null, default: 'draft', note: 'draft | published | cancelled']
   created_at            timestamp    [not null]
+  previous_starts_at    timestamp    [note: 'start before the last reschedule (v4)']
+  cancelled_at          timestamp
+  ends_at               timestamp    [note: 'v5: NULL means starts_at + 2 hours. Feedback opens at the end — FR-07']
 
   indexes {
     (community_id, registration_deadline)
@@ -68,6 +77,8 @@ Table registration {
   event_id        integer     [not null]
   status          varchar(20) [not null, default: 'confirmed', note: 'confirmed | waiting_list | cancelled — FR-03']
   created_at      timestamp   [not null]
+  checked_in_at   timestamp   [note: 'v5: when the organiser scanned the ticket — FR-06']
+  checked_in_by   integer     [note: 'v5: the organiser who checked the student in — FR-06']
 
   indexes {
     (student_id, event_id) [unique, note: 'one student registers for an event once']
@@ -76,15 +87,44 @@ Table registration {
 }
 
 Table notification {
-  notification_id integer   [pk, increment]
-  student_id      integer   [not null]
-  event_id        integer   [not null]
+  notification_id integer     [pk, increment]
+  student_id      integer     [not null]
+  event_id        integer     [note: 'empty only for community_approved (v4)']
+  community_id    integer     [note: 'only for kind = community_approved (v4)']
+  kind            varchar(30) [not null, default: 'event_published', note: 'event_published | waiting_list_promoted | event_cancelled | event_rescheduled | community_approved']
   sent_at         timestamp
-  is_read         boolean   [not null, default: false]
+  is_read         boolean     [not null, default: false]
 
   indexes {
     (student_id, is_read)
   }
+}
+
+// v5 (FR-07): one rating per student and event, after check-in and after the end.
+Table event_feedback {
+  feedback_id integer      [pk, increment]
+  event_id    integer      [not null]
+  student_id  integer      [not null]
+  rating      integer      [not null, note: '1 to 5 — CHECK. Who may rate, and when, is data check C15']
+  comment     varchar(500)
+  created_at  timestamp    [not null]
+
+  indexes {
+    (event_id, student_id) [unique, note: 'one rating per student and event — C16']
+  }
+}
+
+// v5 (FR-08): at most one poster per event. The image bytes stay in the database
+// because the free Render disk is wiped on every deploy.
+Table event_poster {
+  event_id    integer     [pk, note: 'one poster per event']
+  mime        varchar(20) [not null, note: 'image/jpeg | image/png | image/webp']
+  size_bytes  integer     [not null, note: '1 byte to 2 MB']
+  width       integer     [not null]
+  height      integer     [not null]
+  data        bytea       [not null, note: 'the image. Checks must not select this column']
+  uploaded_by integer     [not null, note: 'current owner or a moderator — C17']
+  uploaded_at timestamp   [not null]
 }
 
 Ref: community.owner_id > student.student_id
@@ -93,6 +133,12 @@ Ref: subscription.community_id > community.community_id
 Ref: event.community_id > community.community_id
 Ref: registration.student_id > student.student_id
 Ref: registration.event_id > event.event_id
+Ref: registration.checked_in_by > student.student_id
 Ref: notification.student_id > student.student_id
 Ref: notification.event_id > event.event_id
 
+Ref: notification.community_id > community.community_id
+Ref: event_feedback.event_id > event.event_id
+Ref: event_feedback.student_id > student.student_id
+Ref: event_poster.event_id - event.event_id
+Ref: event_poster.uploaded_by > student.student_id

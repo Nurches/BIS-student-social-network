@@ -1,0 +1,6 @@
+# Local only: the Mac already has PostgreSQL on 5432.
+# Do not commit this file.
+services:
+  db:
+    ports: !override
+      - "5433:5432"
