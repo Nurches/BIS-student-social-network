@@ -1664,4 +1664,32 @@ class AppLocalizationsEn extends AppLocalizations {
   String admErrCode(String code) {
     return 'The server refused: $code';
   }
+
+  @override
+  String get searchTitle => 'Search';
+
+  @override
+  String get searchEverythingHint => 'Clubs, events, places';
+
+  @override
+  String get searchPromptTitle => 'Find clubs and events';
+
+  @override
+  String get searchPromptHint =>
+      'Type at least 2 letters: a club, an event, a room or a topic.';
+
+  @override
+  String get searchNothingHint => 'Try another word or check the spelling.';
+
+  @override
+  String get searchAll => 'All';
+
+  @override
+  String get searchCommunities => 'Communities';
+
+  @override
+  String get searchEvents => 'Events';
+
+  @override
+  String get searchClear => 'Clear';
 }

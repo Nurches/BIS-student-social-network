@@ -2799,6 +2799,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The server refused: {code}'**
   String admErrCode(String code);
+
+  /// Global search screen (communities and events, GET /search)
+  ///
+  /// In en, this message translates to:
+  /// **'Search'**
+  String get searchTitle;
+
+  /// Hint in the global search field
+  ///
+  /// In en, this message translates to:
+  /// **'Clubs, events, places'**
+  String get searchEverythingHint;
+
+  /// No description provided for @searchPromptTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Find clubs and events'**
+  String get searchPromptTitle;
+
+  /// No description provided for @searchPromptHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Type at least 2 letters: a club, an event, a room or a topic.'**
+  String get searchPromptHint;
+
+  /// No description provided for @searchNothingHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Try another word or check the spelling.'**
+  String get searchNothingHint;
+
+  /// No description provided for @searchAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get searchAll;
+
+  /// No description provided for @searchCommunities.
+  ///
+  /// In en, this message translates to:
+  /// **'Communities'**
+  String get searchCommunities;
+
+  /// No description provided for @searchEvents.
+  ///
+  /// In en, this message translates to:
+  /// **'Events'**
+  String get searchEvents;
+
+  /// No description provided for @searchClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear'**
+  String get searchClear;
 }
 
 class _AppLocalizationsDelegate

@@ -28,6 +28,7 @@ from .routers import (
     feed,
     health,
     me,
+    search,
 )
 from .services.data_checks import load_checks
 from .services.push import PushSender, create_sender
@@ -167,6 +168,7 @@ def create_app(settings: Settings | None = None, push_sender: PushSender | None 
         devices,
         communities,
         me,
+        search,
         data_checks,
     ):
         app.include_router(router.router, prefix=API_PREFIX)

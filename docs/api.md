@@ -35,6 +35,9 @@ confirmed or waiting student; the Event object gains `status`, `previous_starts_
 and **attendance analytics** in `/admin`. The Event object gains `ends_at`, `poster_url`,
 `checked_in_at`, `my_rating`, `feedback_open`; older clients ignore them.
 
+**Final defence (2026-12-08):** `GET /search?q=` finds communities and events with one query
+(no schema change). Older app builds do not call it.
+
 ## Conventions
 
 **Errors.** Every error response has the body `{ "error": "<code>" }`, where `<code>` is a
@@ -469,6 +472,37 @@ plus, in v4, `event_cancelled` rows of cancelled events and `community_approved`
 "community_approved", "community_id": "9" }`.
 
 `POST /me/notifications/read` marks all of the student's notifications read; `204`.
+
+## GET /search?q=&lt;words&gt; (final defence, 8 December 2026)
+
+One search box in the app looks for two kinds of data at once. Needs the token.
+
+```json
+{ "communities": [Community, …], "events": [Event, …] }
+```
+
+- **How it matches.** `q` is split into words (the first 5 count). A row is found when every word
+  occurs, in any letter case, in at least one of its fields: a community's `name` or
+  `description`; an event's `title`, `description`, `location` or community name. SQL:
+  `ILIKE '%word%'` per word, all bound as parameters; `%` and `_` typed by the student are
+  escaped and searched as plain characters.
+- **What is searched.** Only what a student may already open: confirmed communities, and
+  published events of confirmed communities that have not ended. Drafts, cancelled, deleted and
+  ended events, and pending or rejected communities, are never found.
+- **Order and size.** At most 20 of each. Communities whose name starts with the first word
+  come first, then by name. Events open for registration first, then those whose deadline has
+  passed (the app shows them closed), each by the soonest deadline.
+- **Objects.** The same as `GET /communities` and the Event object, so `is_subscribed`,
+  `free_places` and `my_status` are the caller's.
+
+| Code | Body |
+|---|---|
+| 200 | as above; a query of only spaces gives two empty lists |
+| 401 | `unauthorized` |
+| 422 | `validation_failed` — `q` missing, shorter than 2 or longer than 80 characters |
+
+The admin panel searches a third kind of data, students by name or email
+(`GET /admin/students?q=`, moderator only).
 
 ## Week 13: ticket, feedback, poster (schema v5)
 

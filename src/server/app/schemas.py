@@ -233,6 +233,18 @@ class CommunityOut(BaseModel):
     is_subscribed: bool
 
 
+class SearchResponse(BaseModel):
+    """GET /search: two kinds of results for one query, at most 20 of each."""
+
+    communities: list[CommunityOut] = Field(
+        description="Confirmed communities whose name or description has every word"
+    )
+    events: list[EventOut] = Field(
+        description="Published events not ended yet whose title, description, location or "
+        "community name has every word; open for registration first"
+    )
+
+
 class CommunityRequestCreate(_Body):
     name: str = Field(min_length=3, max_length=120)
     description: str | None = Field(default=None, max_length=2000)

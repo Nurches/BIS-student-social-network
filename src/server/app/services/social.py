@@ -26,30 +26,37 @@ def _require_community(conn: Conn, community_id: int, *, confirmed: bool = False
         raise ApiError(404, "community_not_found")
 
 
+# The Community object (docs/api.md, GET /communities) of a row aliased `c`,
+# for the caller in the bound parameter `me`. Shared with services/search.py.
+COMMUNITY_COLUMNS = """
+c.community_id, c.name, c.description, c.is_confirmed, c.status,
+c.owner_id = %(me)s AS is_mine,
+(SELECT COUNT(*) FROM subscription s
+ JOIN student st ON st.student_id = s.student_id
+                AND st.deleted_at IS NULL
+ WHERE s.community_id = c.community_id) AS subscriber_count,
+(SELECT COUNT(*) FROM event e
+ WHERE e.community_id = c.community_id AND e.status = 'published'
+   AND e.deleted_at IS NULL
+   AND e.registration_deadline > NOW()) AS upcoming_events,
+EXISTS (SELECT 1 FROM subscription s
+        WHERE s.community_id = c.community_id
+          AND s.student_id = %(me)s) AS is_subscribed
+"""
+
+
 def list_communities(conn: Conn, student_id: int) -> list[dict]:
     """Confirmed communities, with the counts a student needs to decide to
     follow them, plus the caller's own pending request (v4). Another
     student's pending or rejected request is not shown."""
     return conn.execute(
-        """
-        SELECT c.community_id, c.name, c.description, c.is_confirmed, c.status,
-               c.owner_id = %(me)s AS is_mine,
-               (SELECT COUNT(*) FROM subscription s
-                JOIN student st ON st.student_id = s.student_id
-                               AND st.deleted_at IS NULL
-                WHERE s.community_id = c.community_id) AS subscriber_count,
-               (SELECT COUNT(*) FROM event e
-                WHERE e.community_id = c.community_id AND e.status = 'published'
-                  AND e.deleted_at IS NULL
-                  AND e.registration_deadline > NOW()) AS upcoming_events,
-               EXISTS (SELECT 1 FROM subscription s
-                       WHERE s.community_id = c.community_id
-                         AND s.student_id = %(me)s) AS is_subscribed
+        f"""
+        SELECT {COMMUNITY_COLUMNS}
         FROM community c
         WHERE c.deleted_at IS NULL
           AND (c.status = 'confirmed' OR (c.status = 'pending' AND c.owner_id = %(me)s))
         ORDER BY c.name
-        """,
+        """,  # noqa: S608 — only a constant is interpolated, values are bound
         {"me": student_id},
     ).fetchall()
 

@@ -1655,4 +1655,33 @@ class AppLocalizationsKk extends AppLocalizations {
   String admErrCode(String code) {
     return 'Сервер бас тартты: $code';
   }
+
+  @override
+  String get searchTitle => 'Іздеу';
+
+  @override
+  String get searchEverythingHint => 'Клубтар, іс-шаралар, орындар';
+
+  @override
+  String get searchPromptTitle => 'Клубтар мен іс-шараларды табыңыз';
+
+  @override
+  String get searchPromptHint =>
+      'Кемінде 2 әріп енгізіңіз: клуб, іс-шара, аудитория немесе тақырып.';
+
+  @override
+  String get searchNothingHint =>
+      'Басқа сөзді көріңіз немесе жазылуын тексеріңіз.';
+
+  @override
+  String get searchAll => 'Барлығы';
+
+  @override
+  String get searchCommunities => 'Қауымдастықтар';
+
+  @override
+  String get searchEvents => 'Іс-шаралар';
+
+  @override
+  String get searchClear => 'Тазалау';
 }

@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/network/api_exception.dart';
 import '../../../core/widgets/ui.dart';
 import '../../../l10n/l10n.dart';
+import '../../search/presentation/search_screen.dart';
 import '../domain/community.dart';
 import 'communities_controller.dart';
 import 'community_request_screen.dart';
@@ -35,6 +36,13 @@ class _ExploreScreenState extends ConsumerState<ExploreScreen> {
       appBar: AppBar(
         title: Text(t.tabExplore),
         actions: [
+          IconButton(
+            tooltip: t.searchTitle,
+            icon: const Icon(Icons.search),
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute<void>(builder: (_) => const SearchScreen()),
+            ),
+          ),
           IconButton(
             tooltip: t.refreshCommunities,
             icon: const Icon(Icons.refresh),

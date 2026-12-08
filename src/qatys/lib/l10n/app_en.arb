@@ -1024,5 +1024,20 @@
         "type": "String"
       }
     }
-  }
+  },
+  "searchTitle": "Search",
+  "@searchTitle": {
+    "description": "Global search screen (communities and events, GET /search)"
+  },
+  "searchEverythingHint": "Clubs, events, places",
+  "@searchEverythingHint": {
+    "description": "Hint in the global search field"
+  },
+  "searchPromptTitle": "Find clubs and events",
+  "searchPromptHint": "Type at least 2 letters: a club, an event, a room or a topic.",
+  "searchNothingHint": "Try another word or check the spelling.",
+  "searchAll": "All",
+  "searchCommunities": "Communities",
+  "searchEvents": "Events",
+  "searchClear": "Clear"
 }

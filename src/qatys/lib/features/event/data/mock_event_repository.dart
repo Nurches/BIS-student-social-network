@@ -3,6 +3,7 @@ import '../../community/domain/community.dart';
 import '../../community/domain/community_repository.dart';
 import '../../inbox/domain/app_notification.dart';
 import '../../inbox/domain/notification_repository.dart';
+import '../../search/domain/search_repository.dart';
 import '../domain/event.dart';
 import '../domain/event_repository.dart';
 import '../domain/feedback_result.dart';
@@ -16,7 +17,11 @@ import '../domain/ticket.dart';
 /// scenario. Dates are relative to the moment the repository is created, so
 /// the demo never goes stale.
 class MockEventRepository
-    implements EventRepository, CommunityRepository, NotificationRepository {
+    implements
+        EventRepository,
+        CommunityRepository,
+        NotificationRepository,
+        SearchRepository {
   MockEventRepository({
     DateTime Function()? clock,
     this.latency = const Duration(milliseconds: 400),
@@ -204,6 +209,63 @@ class MockEventRepository
     return chars.join();
   }
 
+  // ---------- SearchRepository ----------
+
+  /// Like `GET /search`: every word, in any letter case, in some field;
+  /// confirmed communities only, events not cancelled and not ended; open
+  /// events first, at most 20 of each.
+  @override
+  Future<SearchResults> search(String query) async {
+    await _delay();
+    final words = query
+        .toLowerCase()
+        .split(RegExp(r'\s+'))
+        .where((w) => w.isNotEmpty)
+        .take(5)
+        .toList();
+    if (words.isEmpty) return SearchResults.empty;
+    bool matches(List<String> fields) {
+      final lower = [for (final f in fields) f.toLowerCase()];
+      return words.every((w) => lower.any((f) => f.contains(w)));
+    }
+
+    final now = _now();
+    final first = words.first;
+    final communities =
+        [
+          for (final c in _communities.values)
+            if (c.confirmed && matches([c.name, c.description]))
+              _toCommunity(c, now),
+        ]..sort((a, b) {
+          final byPrefix =
+              _startsWith(b.name, first) - _startsWith(a.name, first);
+          return byPrefix != 0 ? byPrefix : a.name.compareTo(b.name);
+        });
+    final events =
+        [
+          for (final e in _events.values)
+            if (!e.cancelled &&
+                (_communities[e.community.id]?.confirmed ?? false) &&
+                now.isBefore(e.endsAt) &&
+                matches([e.title, e.description, e.location, e.community.name]))
+              e.toEvent(),
+        ]..sort((a, b) {
+          final byOpen =
+              (a.isDeadlinePassed(now) ? 1 : 0) -
+              (b.isDeadlinePassed(now) ? 1 : 0);
+          return byOpen != 0
+              ? byOpen
+              : a.registrationDeadline.compareTo(b.registrationDeadline);
+        });
+    return SearchResults(
+      communities: communities.take(20).toList(),
+      events: events.take(20).toList(),
+    );
+  }
+
+  static int _startsWith(String name, String word) =>
+      name.toLowerCase().startsWith(word) ? 1 : 0;
+
   // ---------- CommunityRepository ----------
 
   @override
@@ -213,30 +275,28 @@ class MockEventRepository
     return [
       for (final c in _communities.values)
         // Like the server: another student's request is not listed.
-        if (c.confirmed || c.mine)
-          Community(
-            id: c.id,
-            name: c.name,
-            description: c.description,
-            isConfirmed: c.confirmed,
-            status: c.confirmed
-                ? CommunityStatus.confirmed
-                : CommunityStatus.pending,
-            isMine: c.mine,
-            subscriberCount:
-                c.otherFollowers + (_subscribed.contains(c.id) ? 1 : 0),
-            upcomingEvents: _events.values
-                .where(
-                  (e) =>
-                      e.community.id == c.id &&
-                      !e.cancelled &&
-                      now.isBefore(e.registrationDeadline),
-                )
-                .length,
-            isSubscribed: _subscribed.contains(c.id),
-          ),
+        if (c.confirmed || c.mine) _toCommunity(c, now),
     ]..sort((a, b) => a.name.compareTo(b.name));
   }
+
+  Community _toCommunity(_MockCommunity c, DateTime now) => Community(
+    id: c.id,
+    name: c.name,
+    description: c.description,
+    isConfirmed: c.confirmed,
+    status: c.confirmed ? CommunityStatus.confirmed : CommunityStatus.pending,
+    isMine: c.mine,
+    subscriberCount: c.otherFollowers + (_subscribed.contains(c.id) ? 1 : 0),
+    upcomingEvents: _events.values
+        .where(
+          (e) =>
+              e.community.id == c.id &&
+              !e.cancelled &&
+              now.isBefore(e.registrationDeadline),
+        )
+        .length,
+    isSubscribed: _subscribed.contains(c.id),
+  );
 
   @override
   Future<void> setSubscribed(

@@ -1698,4 +1698,33 @@ class AppLocalizationsRu extends AppLocalizations {
   String admErrCode(String code) {
     return 'Сервер отказал: $code';
   }
+
+  @override
+  String get searchTitle => 'Поиск';
+
+  @override
+  String get searchEverythingHint => 'Клубы, события, места';
+
+  @override
+  String get searchPromptTitle => 'Найдите клубы и события';
+
+  @override
+  String get searchPromptHint =>
+      'Введите хотя бы 2 буквы: клуб, событие, аудиторию или тему.';
+
+  @override
+  String get searchNothingHint =>
+      'Попробуйте другое слово или проверьте написание.';
+
+  @override
+  String get searchAll => 'Все';
+
+  @override
+  String get searchCommunities => 'Сообщества';
+
+  @override
+  String get searchEvents => 'События';
+
+  @override
+  String get searchClear => 'Очистить';
 }

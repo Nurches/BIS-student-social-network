@@ -12,6 +12,7 @@ import '../../event/presentation/my_events_controller.dart';
 import '../../home/presentation/home_tab_controller.dart';
 import '../../inbox/presentation/inbox_controller.dart';
 import '../../inbox/presentation/inbox_screen.dart';
+import '../../search/presentation/search_screen.dart';
 import '../../sync/presentation/pending_actions_controller.dart';
 import 'announcements.dart';
 import 'feed_controller.dart';
@@ -78,6 +79,14 @@ class _FeedScreenState extends ConsumerState<FeedScreen> {
           ],
         ),
         actions: [
+          IconButton(
+            key: const ValueKey('open-search'),
+            tooltip: context.l10n.searchTitle,
+            icon: const Icon(Icons.search),
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute<void>(builder: (_) => const SearchScreen()),
+            ),
+          ),
           // No gesture-only paths (brief §8): pull to refresh has a button too.
           IconButton(
             tooltip: context.l10n.refresh,

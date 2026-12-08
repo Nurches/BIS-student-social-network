@@ -449,5 +449,14 @@
   "admErrPosterType": "Подойдёт картинка JPEG, PNG или WebP.",
   "admErrTooMany": "Слишком много попыток. Подождите минуту.",
   "admErrInvalid": "Проверьте поля: что-то заполнено неверно.",
-  "admErrCode": "Сервер отказал: {code}"
+  "admErrCode": "Сервер отказал: {code}",
+  "searchTitle": "Поиск",
+  "searchEverythingHint": "Клубы, события, места",
+  "searchPromptTitle": "Найдите клубы и события",
+  "searchPromptHint": "Введите хотя бы 2 буквы: клуб, событие, аудиторию или тему.",
+  "searchNothingHint": "Попробуйте другое слово или проверьте написание.",
+  "searchAll": "Все",
+  "searchCommunities": "Сообщества",
+  "searchEvents": "События",
+  "searchClear": "Очистить"
 }

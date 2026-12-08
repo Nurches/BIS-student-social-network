@@ -449,5 +449,14 @@
   "admErrPosterType": "JPEG, PNG немесе WebP суретін қолданыңыз.",
   "admErrTooMany": "Әрекет тым көп. Бір минут күтіңіз.",
   "admErrInvalid": "Өрістерді тексеріңіз: бірдеңе дұрыс емес.",
-  "admErrCode": "Сервер бас тартты: {code}"
+  "admErrCode": "Сервер бас тартты: {code}",
+  "searchTitle": "Іздеу",
+  "searchEverythingHint": "Клубтар, іс-шаралар, орындар",
+  "searchPromptTitle": "Клубтар мен іс-шараларды табыңыз",
+  "searchPromptHint": "Кемінде 2 әріп енгізіңіз: клуб, іс-шара, аудитория немесе тақырып.",
+  "searchNothingHint": "Басқа сөзді көріңіз немесе жазылуын тексеріңіз.",
+  "searchAll": "Барлығы",
+  "searchCommunities": "Қауымдастықтар",
+  "searchEvents": "Іс-шаралар",
+  "searchClear": "Тазалау"
 }
