@@ -1039,5 +1039,10 @@
   "searchAll": "All",
   "searchCommunities": "Communities",
   "searchEvents": "Events",
-  "searchClear": "Clear"
+  "searchClear": "Clear",
+  "admDeleteEvent": "Delete event",
+  "admDeleteEventTitle": "Delete this event?",
+  "admDeleteEventMessage": "The event, its poster and its notifications are removed for good. Only an event nobody registered for can be deleted.",
+  "admEventDeleted": "Event deleted.",
+  "admErrHasRegistrations": "Students registered for this event. Cancel it instead: they will get a push."
 }

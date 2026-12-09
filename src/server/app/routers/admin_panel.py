@@ -281,6 +281,24 @@ def cancel_event(
     return {"event": event, "notified": len(notification_ids)}
 
 
+@router.delete(
+    "/events/{event_id}",
+    status_code=204,
+    summary="Delete an event nobody registered for (the owner: own events; a moderator: any)",
+    responses=error_responses(*_EVENT, "event_has_registrations"),
+)
+def delete_event(
+    event_id: int, admin: Admin = Depends(current_admin), pool: Pool = Depends(get_pool)
+) -> Response:
+    """Removes the event with its notifications and poster. With any
+    registration (confirmed, waiting or cancelled) it answers 409
+    `event_has_registrations`: cancel such an event instead, so the students
+    get a push and their history stays."""
+    with pool.connection() as conn:
+        admin_panel.delete_event(conn, admin, event_id)
+    return Response(status_code=204)
+
+
 @router.post(
     "/events/{event_id}/notify",
     response_model=NotifyOut,

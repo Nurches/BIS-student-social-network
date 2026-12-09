@@ -16,8 +16,8 @@ cursor, the lockout rule and the error format. Database changes are in
 Schema v3 (`docs/migrations/003_soft_delete_and_faculty.sql`): `faculty` is a code, an
 unknown one answers `422 unknown_faculty`; **soft delete** — a student, community or event
 with `deleted_at` set is invisible to the API: not in the feed, `404` for its event page,
-registration and publishing, `401` for its login and tokens, no notifications. There is no
-delete endpoint yet (`TODO(confirm)`).
+registration and publishing, `401` for its login and tokens, no notifications. Final defence:
+`DELETE /admin/events/{id}` removes an event nobody registered for (see the admin table).
 
 **Week 12 (2026-11-17), schema v4** (`docs/migrations/004_community_requests_and_event_changes.sql`):
 any student **requests a community** (`POST /communities`, `GET /me/community-requests`), a
@@ -35,8 +35,9 @@ confirmed or waiting student; the Event object gains `status`, `previous_starts_
 and **attendance analytics** in `/admin`. The Event object gains `ends_at`, `poster_url`,
 `checked_in_at`, `my_rating`, `feedback_open`; older clients ignore them.
 
-**Final defence (2026-12-08):** `GET /search?q=` finds communities and events with one query
-(no schema change). Older app builds do not call it.
+**Final defence (2026-12-08):** `GET /search?q=` finds communities and events with one query;
+`DELETE /admin/events/{id}` deletes an event nobody registered for (no schema change). Older app
+builds do not call them.
 
 ## Conventions
 
@@ -562,6 +563,7 @@ endpoint are listed in Swagger (tag *admin panel*). Week 12 adds the review of c
 | `GET /admin/events?community_id=` | admin | Every status, past included, newest deadline first, at most 300; `state` = `open \| closed \| live \| finished \| cancelled \| draft` (v5: `live` = started, not ended; `finished` = ended), `confirmed_count`, `waiting_count`, `notified_count`, `sent_count`, v5: `ends_at`, `poster_url`, `attended_count`, `feedback_count`, `average_rating` |
 | `PATCH /admin/events/{id}` | owner / moderator | Any of `title`, `description`, `location`, `starts_at`, `registration_deadline`, `participant_limit`, v5: `ends_at` (`null` = start + 2 h; moving the start moves an own end with it; `422 end_before_start`) → `{ "event", "promoted", "rescheduled_notified" }` |
 | `POST /admin/events/{id}/cancel` | owner / moderator | `status = 'cancelled'`, `cancelled_at`; every confirmed or waiting student gets `event_cancelled` → `{ "event", "notified" }`; `409 event_cancelled` the second time, `410 event_started` once it has started |
+| `DELETE /admin/events/{id}` | owner / moderator | Final defence: deletes the event **for good** with its notifications and poster → `204`; any status (draft, published, cancelled). Only an event nobody registered for: a registration in any status (confirmed, waiting, cancelled) → `409 event_has_registrations` — cancel such an event instead, so the students get a push and their history stays |
 | `POST /admin/events/{id}/notify` | owner / moderator | Notifies followers who joined after publication and resends pushes FCM has not accepted → `{ "new_recipients", "queued" }` |
 | `GET /admin/events/{id}/registrations` | owner / moderator | `{ "event", "items" }`: confirmed, then the waiting list with `position`, then cancelled |
 | `PUT /admin/events/{id}/poster` | owner / moderator | v5: the **raw image is the body** (`Content-Type: image/jpeg\|png\|webp`, ≤ 2 MB) → `{ "event_id", "mime", "size_bytes", "width", "height", "uploaded_at", "poster_url" }`. Replaces an existing one. `413 poster_too_large` (refused before reading), `415 unsupported_poster_type` (type read from the first bytes, never from the name), `422 poster_unreadable` (damaged or > 40 megapixels), `409 event_cancelled`, `409 community_not_confirmed` |

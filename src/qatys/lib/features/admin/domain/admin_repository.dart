@@ -50,6 +50,11 @@ abstract interface class AdminRepository {
   /// Every registered student gets a push. Returns how many.
   Future<({AdminEvent event, int notified})> cancelEvent(int eventId);
 
+  /// Removes an event nobody registered for, for good (with its poster and
+  /// notifications). With any registration the server refuses with
+  /// `event_has_registrations`: cancel such an event instead.
+  Future<void> deleteEvent(int eventId);
+
   /// "Finish now": the event ends at once and feedback opens.
   Future<AdminEvent> finishEvent(int eventId);
 

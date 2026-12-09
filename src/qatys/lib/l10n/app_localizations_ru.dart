@@ -1727,4 +1727,21 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get searchClear => 'Очистить';
+
+  @override
+  String get admDeleteEvent => 'Удалить событие';
+
+  @override
+  String get admDeleteEventTitle => 'Удалить это событие?';
+
+  @override
+  String get admDeleteEventMessage =>
+      'Событие, его постер и уведомления будут удалены навсегда. Удалить можно только событие, на которое никто не записался.';
+
+  @override
+  String get admEventDeleted => 'Событие удалено.';
+
+  @override
+  String get admErrHasRegistrations =>
+      'На событие уже записались студенты. Отмените его: они получат push.';
 }

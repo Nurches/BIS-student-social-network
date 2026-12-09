@@ -81,8 +81,8 @@ These are demo accounts of the seed only. Push notifications need the team's Fir
 which are not in git (see [`docs/deployment.md`](docs/deployment.md)); without them everything
 else works.
 
-**Tests:** `cd src/qatys && flutter analyze && flutter test` (146 tests);
-`cd src/server && ruff check . && pytest` (249 tests, needs the `qatys_test` database of
+**Tests:** `cd src/qatys && flutter analyze && flutter test` (178 tests);
+`cd src/server && ruff check . && pytest` (265 tests, needs the `qatys_test` database of
 docker compose).
 
 ## Repository structure

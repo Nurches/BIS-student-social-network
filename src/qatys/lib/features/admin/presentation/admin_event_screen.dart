@@ -401,6 +401,39 @@ class _Actions extends ConsumerWidget {
           icon: const Icon(Icons.block),
           label: Text(t.admCancelEvent),
         ),
+      // Final defence: the "D" of CRUD. Only an event nobody registered
+      // for; otherwise the server says to cancel it instead.
+      OutlinedButton.icon(
+        key: const ValueKey('admin-delete-event'),
+        style: OutlinedButton.styleFrom(foregroundColor: AppTheme.urgent),
+        onPressed: () async {
+          final yes = await confirmAdmin(
+            context,
+            title: t.admDeleteEventTitle,
+            message: t.admDeleteEventMessage,
+            action: t.admDeleteEvent,
+            destructive: true,
+          );
+          if (!yes || !context.mounted) return;
+          final container = ProviderScope.containerOf(context);
+          final navigator = Navigator.of(context);
+          final ok = await runAdminAction(context, () async {
+            await repository.deleteEvent(event.id);
+            return true;
+          }, success: (_) => t.admEventDeleted);
+          if (ok == null) return;
+          // The screen of a deleted event has nothing to show: go back to
+          // the list, then fetch the lists and counts again.
+          navigator.pop();
+          container
+            ..invalidate(adminOverviewProvider)
+            ..invalidate(adminEventsProvider)
+            ..invalidate(adminAnalyticsProvider)
+            ..invalidate(adminMeProvider);
+        },
+        icon: const Icon(Icons.delete_forever_outlined),
+        label: Text(t.admDeleteEvent),
+      ),
     ];
     return Wrap(spacing: 8, runSpacing: 8, children: buttons);
   }

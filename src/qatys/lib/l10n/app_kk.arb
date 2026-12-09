@@ -458,5 +458,10 @@
   "searchAll": "Барлығы",
   "searchCommunities": "Қауымдастықтар",
   "searchEvents": "Іс-шаралар",
-  "searchClear": "Тазалау"
+  "searchClear": "Тазалау",
+  "admDeleteEvent": "Іс-шараны жою",
+  "admDeleteEventTitle": "Бұл іс-шараны жою керек пе?",
+  "admDeleteEventMessage": "Іс-шара, оның постері мен хабарламалары біржола жойылады. Тек ешкім жазылмаған іс-шараны жоюға болады.",
+  "admEventDeleted": "Іс-шара жойылды.",
+  "admErrHasRegistrations": "Бұл іс-шараға студенттер жазылған. Оның орнына іс-шараны тоқтатыңыз: олар push алады."
 }

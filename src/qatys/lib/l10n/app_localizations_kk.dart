@@ -1684,4 +1684,21 @@ class AppLocalizationsKk extends AppLocalizations {
 
   @override
   String get searchClear => 'Тазалау';
+
+  @override
+  String get admDeleteEvent => 'Іс-шараны жою';
+
+  @override
+  String get admDeleteEventTitle => 'Бұл іс-шараны жою керек пе?';
+
+  @override
+  String get admDeleteEventMessage =>
+      'Іс-шара, оның постері мен хабарламалары біржола жойылады. Тек ешкім жазылмаған іс-шараны жоюға болады.';
+
+  @override
+  String get admEventDeleted => 'Іс-шара жойылды.';
+
+  @override
+  String get admErrHasRegistrations =>
+      'Бұл іс-шараға студенттер жазылған. Оның орнына іс-шараны тоқтатыңыз: олар push алады.';
 }

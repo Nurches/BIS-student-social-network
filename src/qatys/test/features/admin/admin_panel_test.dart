@@ -185,6 +185,26 @@ void main() {
       expect(update.promoted, 2);
     });
 
+    test('delete: only an event nobody registered for', () async {
+      final requests = <http.Request>[];
+      await _answering(requests, 204, null).deleteEvent(7);
+      expect(requests.single.method, 'DELETE');
+      expect(requests.single.url.path, '/api/v1/admin/events/7');
+
+      await expectLater(
+        _answering(requests, 409, {
+          'error': 'event_has_registrations',
+        }).deleteEvent(7),
+        throwsA(
+          isA<AdminException>().having(
+            (e) => e.code,
+            'code',
+            'event_has_registrations',
+          ),
+        ),
+      );
+    });
+
     test('publishing sends times in UTC with an offset', () async {
       final requests = <http.Request>[];
       final id =
@@ -270,6 +290,47 @@ void main() {
       );
     });
 
+    test('the mock deletes like the server', () async {
+      final hackathon = (await mock.events()).firstWhere(
+        (e) => e.title == 'Autumn Hackathon 2026',
+      );
+      await expectLater(
+        mock.deleteEvent(hackathon.id),
+        throwsA(
+          isA<AdminException>().having(
+            (e) => e.code,
+            'code',
+            'event_has_registrations',
+          ),
+        ),
+      );
+      final now = DateTime.now();
+      final id = await mock.publishEvent(
+        1,
+        EventDraft(
+          title: 'Typo',
+          description: null,
+          location: null,
+          startsAt: now.add(const Duration(days: 3)),
+          registrationDeadline: now.add(const Duration(days: 2)),
+          endsAt: null,
+          participantLimit: 5,
+        ),
+      );
+      await mock.deleteEvent(id);
+      expect((await mock.events()).map((e) => e.id), isNot(contains(id)));
+      await expectLater(
+        mock.deleteEvent(id),
+        throwsA(
+          isA<AdminException>().having(
+            (e) => e.code,
+            'code',
+            'event_not_found',
+          ),
+        ),
+      );
+    });
+
     test('a plain student is not an admin', () async {
       final student = MockAdminRepository(
         currentStudentId: () => 1,
@@ -310,6 +371,7 @@ void main() {
       required String name,
       bool small = false,
       String? language,
+      MockAdminRepository? admin,
     }) async {
       small ? useSmallPhone(tester) : useTallPhone(tester);
       final app = TestApp();
@@ -318,7 +380,7 @@ void main() {
         token: jwtExpiringAt(DateTime.now().add(const Duration(hours: 12))),
         student: Student(id: studentId, email: email, fullName: name),
       );
-      final admin = MockAdminRepository(
+      admin ??= MockAdminRepository(
         currentStudentId: () => studentId,
         latency: Duration.zero,
       );
@@ -454,6 +516,92 @@ void main() {
 
       expect(find.text('Saved.'), findsOneWidget);
       expect(find.text('3 / 45'), findsOneWidget);
+    });
+
+    testWidgets('an event with registrations is not deleted', (tester) async {
+      await pumpAs(
+        tester,
+        studentId: MockAdminRepository.moderatorId,
+        email: 'union@kbtu.kz',
+        name: 'Student Union Staff',
+      );
+      await openTab(tester, 'Profile');
+      await tester.tap(find.byKey(const ValueKey('admin-panel-tile')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Events'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Autumn Hackathon 2026'));
+      await tester.pumpAndSettle();
+
+      await tester.ensureVisible(
+        find.byKey(const ValueKey('admin-delete-event')),
+      );
+      await tester.tap(find.byKey(const ValueKey('admin-delete-event')));
+      await tester.pumpAndSettle();
+      expect(find.text('Delete this event?'), findsOneWidget);
+      await tester.tap(find.widgetWithText(FilledButton, 'Delete event'));
+      await tester.pumpAndSettle();
+
+      expect(
+        find.text(
+          'Students registered for this event. '
+          'Cancel it instead: they will get a push.',
+        ),
+        findsOneWidget,
+      );
+      expect(find.byType(AdminEventScreen), findsOneWidget);
+    });
+
+    testWidgets('an event nobody registered for is deleted from the phone', (
+      tester,
+    ) async {
+      final admin = MockAdminRepository(
+        currentStudentId: () => MockAdminRepository.moderatorId,
+        latency: Duration.zero,
+      );
+      final now = DateTime.now();
+      // Real time: the mock's delay is a timer the fake test clock would hold.
+      await tester.runAsync(
+        () => admin.publishEvent(
+          1,
+          EventDraft(
+            title: 'Meetup with a typo',
+            description: null,
+            location: null,
+            startsAt: now.add(const Duration(days: 3)),
+            registrationDeadline: now.add(const Duration(days: 2)),
+            endsAt: null,
+            participantLimit: 10,
+          ),
+        ),
+      );
+      await pumpAs(
+        tester,
+        studentId: MockAdminRepository.moderatorId,
+        email: 'union@kbtu.kz',
+        name: 'Student Union Staff',
+        admin: admin,
+      );
+      await openTab(tester, 'Profile');
+      await tester.tap(find.byKey(const ValueKey('admin-panel-tile')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Events'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Meetup with a typo'));
+      await tester.pumpAndSettle();
+
+      await tester.ensureVisible(
+        find.byKey(const ValueKey('admin-delete-event')),
+      );
+      await tester.tap(find.byKey(const ValueKey('admin-delete-event')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.widgetWithText(FilledButton, 'Delete event'));
+      await tester.pumpAndSettle();
+
+      expect(find.byType(AdminEventScreen), findsNothing);
+      expect(find.text('Event deleted.'), findsOneWidget);
+      expect(find.text('Meetup with a typo'), findsNothing);
+      expect(find.text('Autumn Hackathon 2026'), findsOneWidget);
     });
 
     for (final (lang, profile, tabs, used) in [

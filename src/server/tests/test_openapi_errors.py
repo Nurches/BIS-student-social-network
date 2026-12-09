@@ -33,6 +33,7 @@ from app.routers import (
     feed,
     health,
     me,
+    search,
 )
 
 from .conftest import PASSWORD, Data
@@ -130,6 +131,7 @@ ROUTES = [
         devices,
         communities,
         me,
+        search,
         data_checks,
     )
     for route in module.router.routes
@@ -215,7 +217,8 @@ def test_default_fastapi_422_schema_is_replaced_by_ours() -> None:
     # Week 12: +5 (request, my requests, announcements, approve, reject).
     # Week 13: +9 (ticket, feedback, poster image; poster upload and delete, check-in,
     # finish, feedback list, analytics).
-    assert len(ROUTES) == 47
+    # Final defence: +2 (GET /search, DELETE /admin/events/{id}).
+    assert len(ROUTES) == 49
     for path, route in ROUTES:
         (method,) = route.methods
         entry = OPENAPI["paths"][path][method.lower()]["responses"].get("422")

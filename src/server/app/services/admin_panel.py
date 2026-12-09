@@ -642,6 +642,28 @@ def _poster_url(conn: Conn, event_id: int) -> str | None:
     return row["url"] if row else None
 
 
+def delete_event(conn: Conn, admin: Admin, event_id: int) -> None:
+    """Final defence: the "D" of CRUD. Removes the event row for good, with
+    its notifications and its poster. Only an event nobody registered for
+    (in any status) can be deleted: a registration is a student's record and
+    the base of attendance, so such an event is cancelled instead
+    (409 `event_has_registrations`). Any state: draft, published, cancelled.
+    The event row is locked, so a registration cannot slip in meanwhile."""
+    with conn.transaction():
+        _managed_event(conn, admin, event_id, lock=True)
+        taken = conn.execute(
+            "SELECT 1 FROM registration WHERE event_id = %s LIMIT 1", (event_id,)
+        ).fetchone()
+        if taken is not None:
+            raise ApiError(409, "event_has_registrations")
+        try:
+            conn.execute("DELETE FROM notification WHERE event_id = %s", (event_id,))
+            # event_poster goes with it: ON DELETE CASCADE.
+            conn.execute("DELETE FROM event WHERE event_id = %s", (event_id,))
+        except pg_errors.ForeignKeyViolation as exc:  # e.g. feedback without a registration
+            raise ApiError(409, "event_has_registrations") from exc
+
+
 def delete_poster(conn: Conn, admin: Admin, event_id: int) -> None:
     """The owner removes the poster of an own event; a moderator removes any
     (Akbota's threat: an inappropriate poster)."""

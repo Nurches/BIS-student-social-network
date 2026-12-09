@@ -66,6 +66,9 @@ ERRORS: dict[str, ErrorDoc] = {
     "already_registered": ErrorDoc(409, "Already confirmed or on the waiting list"),
     "community_name_taken": ErrorDoc(409, "Another community already has this name"),
     "event_cancelled": ErrorDoc(409, "The event is cancelled: no change, no registration"),
+    "event_has_registrations": ErrorDoc(
+        409, "Students registered for the event: cancel it instead of deleting it"
+    ),
     "too_many_pending_requests": ErrorDoc(
         409, "v4: the student already has 3 community requests waiting for a moderator"
     ),

@@ -112,6 +112,7 @@ String adminErrorText(AppLocalizations t, Object error) => switch (error) {
     'student_not_found' => t.admErrStudentNotFound,
     'event_not_found' || 'community_not_found' => t.admErrNotFound,
     'event_cancelled' => t.admErrEventCancelled,
+    'event_has_registrations' => t.admErrHasRegistrations,
     'event_started' => t.admErrEventStarted,
     'event_not_started' => t.admErrEventNotStarted,
     'event_already_finished' => t.admErrEventFinished,

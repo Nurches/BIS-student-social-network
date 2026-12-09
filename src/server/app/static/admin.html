@@ -294,6 +294,7 @@ const REASONS = {
   student_not_found: "No student with this email.",
   event_not_found: "This event no longer exists.",
   event_cancelled: "The event is cancelled and cannot be changed.",
+  event_has_registrations: "Students registered for this event: cancel it instead, they will get a push.",
   limit_below_confirmed: "The new limit is below the number of confirmed students. Nobody loses a place.",
   deadline_in_the_past: "The registration deadline is in the past (FR-02).",
   deadline_after_event_start: "The registration deadline is after the event starts.",
@@ -954,7 +955,14 @@ function eventCard(e) {
           ? plural(res.data.notified, "registered student gets", "registered students get") + " a push."
           : "Nobody was registered."));
         setTimeout(refresh, 1200);
-      }) : null));
+      }) : null,
+      // Final defence: delete for good, only when nobody registered.
+      confirmButton("Delete", "Click again: deleted for good", async () => {
+        const res = await call("DELETE", "/admin/events/" + e.event_id);
+        if (!res.ok) { toast(reason(res), false); return; }
+        toast("“" + e.title + "” is deleted.");
+        refresh();
+      })));
 }
 
 const starText = (avg) => {

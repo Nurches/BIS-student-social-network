@@ -458,5 +458,10 @@
   "searchAll": "Все",
   "searchCommunities": "Сообщества",
   "searchEvents": "События",
-  "searchClear": "Очистить"
+  "searchClear": "Очистить",
+  "admDeleteEvent": "Удалить событие",
+  "admDeleteEventTitle": "Удалить это событие?",
+  "admDeleteEventMessage": "Событие, его постер и уведомления будут удалены навсегда. Удалить можно только событие, на которое никто не записался.",
+  "admEventDeleted": "Событие удалено.",
+  "admErrHasRegistrations": "На событие уже записались студенты. Отмените его: они получат push."
 }

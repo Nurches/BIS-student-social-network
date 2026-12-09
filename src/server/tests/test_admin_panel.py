@@ -8,6 +8,7 @@ from fastapi.testclient import TestClient
 from app.services.push import SendResult
 
 from .conftest import Data, FakePushSender
+from .test_week13 import image_bytes
 
 A = "/api/v1/admin"
 
@@ -498,3 +499,75 @@ def test_admin_page_is_served(client: TestClient) -> None:
     assert page.headers["content-type"].startswith("text/html")
     assert "<title>Qatys Admin</title>" in page.text
     assert '"/admin/me"' in page.text  # the page signs in through the admin API
+
+
+# ---------- delete an event (final defence: the "D" of CRUD) ----------
+
+
+def test_owner_deletes_an_event_nobody_registered_for(client: TestClient, data: Data) -> None:
+    owner, fan = data.student(), data.student()
+    community = data.community(owner)
+    data.subscribe(fan, community)
+    event = data.event(community, title="Typo in the title")
+    kept = data.event(community, title="Stays")
+    data.conn.execute(
+        "INSERT INTO notification (student_id, event_id, kind) VALUES (%s, %s, 'event_published')",
+        (fan, event),
+    )
+    headers = data.headers(owner)
+    poster = client.put(
+        f"{A}/events/{event}/poster",
+        content=image_bytes(),
+        headers={**headers, "Content-Type": "image/jpeg"},
+    )
+    assert poster.status_code == 200
+
+    deleted = client.delete(f"{A}/events/{event}", headers=headers)
+
+    assert deleted.status_code == 204
+    assert data.scalar("SELECT COUNT(*) FROM event WHERE event_id = %s", event) == 0
+    assert data.scalar("SELECT COUNT(*) FROM notification WHERE event_id = %s", event) == 0
+    assert data.scalar("SELECT COUNT(*) FROM event_poster WHERE event_id = %s", event) == 0
+    fan_headers = data.headers(fan)
+    assert client.get(f"/api/v1/events/{event}", headers=fan_headers).status_code == 404
+    feed = client.get("/api/v1/feed", headers=fan_headers).json()["items"]
+    assert [e["event_id"] for e in feed] == [kept]
+    assert client.delete(f"{A}/events/{event}", headers=headers).json() == {
+        "error": "event_not_found"
+    }
+
+
+def test_an_event_with_any_registration_is_cancelled_not_deleted(
+    client: TestClient, data: Data
+) -> None:
+    owner = data.student()
+    community = data.community(owner)
+    headers = data.headers(owner)
+    for status in ("confirmed", "waiting_list", "cancelled"):
+        event = data.event(community)
+        data.registration(data.student(), event, status)
+
+        refused = client.delete(f"{A}/events/{event}", headers=headers)
+
+        assert (refused.status_code, refused.json()) == (409, {"error": "event_has_registrations"})
+        assert data.scalar("SELECT COUNT(*) FROM event WHERE event_id = %s", event) == 1
+
+
+def test_delete_follows_the_roles(client: TestClient, data: Data) -> None:
+    owner = data.student()
+    community = data.community(owner)
+    first, second = data.event(community), data.event(community, status="cancelled")
+    other_owner = data.student()
+    data.community(other_owner)
+
+    stranger = client.delete(f"{A}/events/{first}", headers=data.headers(other_owner))
+    assert (stranger.status_code, stranger.json()) == (403, {"error": "not_your_community"})
+    plain = client.delete(f"{A}/events/{first}", headers=data.headers(data.student()))
+    assert (plain.status_code, plain.json()) == (403, {"error": "not_an_admin"})
+    assert client.delete(f"{A}/events/{first}").status_code == 401
+
+    union = data.headers(moderator(data))
+    assert client.delete(f"{A}/events/{first}", headers=union).status_code == 204
+    # A cancelled event nobody had registered for can be deleted too.
+    assert client.delete(f"{A}/events/{second}", headers=union).status_code == 204
+    assert client.delete(f"{A}/events/999", headers=union).status_code == 404

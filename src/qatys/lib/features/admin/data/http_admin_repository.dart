@@ -198,6 +198,11 @@ class HttpAdminRepository implements AdminRepository {
   }
 
   @override
+  Future<void> deleteEvent(int eventId) async {
+    _ok(await _api.delete('/admin/events/$eventId'), 204);
+  }
+
+  @override
   Future<void> deletePoster(int eventId) async {
     _ok(await _api.delete('/admin/events/$eventId/poster'), 204);
   }

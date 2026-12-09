@@ -2853,6 +2853,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Clear'**
   String get searchClear;
+
+  /// No description provided for @admDeleteEvent.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete event'**
+  String get admDeleteEvent;
+
+  /// No description provided for @admDeleteEventTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this event?'**
+  String get admDeleteEventTitle;
+
+  /// No description provided for @admDeleteEventMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'The event, its poster and its notifications are removed for good. Only an event nobody registered for can be deleted.'**
+  String get admDeleteEventMessage;
+
+  /// No description provided for @admEventDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Event deleted.'**
+  String get admEventDeleted;
+
+  /// No description provided for @admErrHasRegistrations.
+  ///
+  /// In en, this message translates to:
+  /// **'Students registered for this event. Cancel it instead: they will get a push.'**
+  String get admErrHasRegistrations;
 }
 
 class _AppLocalizationsDelegate

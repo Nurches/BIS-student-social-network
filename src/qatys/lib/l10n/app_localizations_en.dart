@@ -1692,4 +1692,21 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get searchClear => 'Clear';
+
+  @override
+  String get admDeleteEvent => 'Delete event';
+
+  @override
+  String get admDeleteEventTitle => 'Delete this event?';
+
+  @override
+  String get admDeleteEventMessage =>
+      'The event, its poster and its notifications are removed for good. Only an event nobody registered for can be deleted.';
+
+  @override
+  String get admEventDeleted => 'Event deleted.';
+
+  @override
+  String get admErrHasRegistrations =>
+      'Students registered for this event. Cancel it instead: they will get a push.';
 }

@@ -387,6 +387,17 @@ class MockAdminRepository implements AdminRepository {
   }
 
   @override
+  Future<void> deleteEvent(int eventId) async {
+    await _delay();
+    _event(eventId);
+    // Like the server: a registration in any status blocks the delete.
+    if (_registrations.any((r) => r.eventId == eventId)) {
+      throw const AdminException('event_has_registrations', statusCode: 409);
+    }
+    _events.remove(eventId);
+  }
+
+  @override
   Future<AdminEvent> finishEvent(int eventId) async {
     await _delay();
     final e = _event(eventId);
